@@ -1,0 +1,5 @@
+.venv/
+.Tests/Images
+.Tests/Videos
+__pycache__/
+.pytest_cache/
