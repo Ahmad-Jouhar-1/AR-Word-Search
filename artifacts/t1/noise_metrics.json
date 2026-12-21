@@ -1,0 +1,314 @@
+{
+  "reference": "Examples\\example_1.png",
+  "original_width": 1240,
+  "original_height": 1754,
+  "width": 509,
+  "height": 720,
+  "seed": 42,
+  "gaussian_sigma": 20,
+  "salt_pepper_fraction": 0.03,
+  "motion_kernel_size": 9,
+  "filters": [
+    {
+      "case": "Gaussian noise",
+      "method": "No filter",
+      "psnr_db": 24.624,
+      "grid_psnr_db": 24.624,
+      "ink_f1": 0.9801,
+      "median_ms": 0.0
+    },
+    {
+      "case": "Gaussian noise",
+      "method": "Gaussian 3",
+      "psnr_db": 24.112,
+      "grid_psnr_db": 23.883,
+      "ink_f1": 0.9547,
+      "median_ms": 0.0585
+    },
+    {
+      "case": "Gaussian noise",
+      "method": "Median 3",
+      "psnr_db": 26.483,
+      "grid_psnr_db": 26.537,
+      "ink_f1": 0.9656,
+      "median_ms": 0.1463
+    },
+    {
+      "case": "Gaussian noise",
+      "method": "Bilateral 20",
+      "psnr_db": 28.174,
+      "grid_psnr_db": 28.072,
+      "ink_f1": 0.9815,
+      "median_ms": 1.8832
+    },
+    {
+      "case": "Gaussian noise",
+      "method": "Bilateral 50",
+      "psnr_db": 28.663,
+      "grid_psnr_db": 28.401,
+      "ink_f1": 0.9804,
+      "median_ms": 1.8665
+    },
+    {
+      "case": "Salt and pepper",
+      "method": "No filter",
+      "psnr_db": 18.551,
+      "grid_psnr_db": 18.501,
+      "ink_f1": 0.9155,
+      "median_ms": 0.0
+    },
+    {
+      "case": "Salt and pepper",
+      "method": "Gaussian 3",
+      "psnr_db": 23.067,
+      "grid_psnr_db": 22.869,
+      "ink_f1": 0.9377,
+      "median_ms": 0.0336
+    },
+    {
+      "case": "Salt and pepper",
+      "method": "Median 3",
+      "psnr_db": 27.783,
+      "grid_psnr_db": 27.83,
+      "ink_f1": 0.9713,
+      "median_ms": 0.0932
+    },
+    {
+      "case": "Salt and pepper",
+      "method": "Bilateral 20",
+      "psnr_db": 18.568,
+      "grid_psnr_db": 18.519,
+      "ink_f1": 0.9142,
+      "median_ms": 1.9213
+    },
+    {
+      "case": "Salt and pepper",
+      "method": "Bilateral 50",
+      "psnr_db": 18.56,
+      "grid_psnr_db": 18.496,
+      "ink_f1": 0.9088,
+      "median_ms": 1.9133
+    },
+    {
+      "case": "Motion blur",
+      "method": "No filter",
+      "psnr_db": 17.86,
+      "grid_psnr_db": 17.116,
+      "ink_f1": 0.7212,
+      "median_ms": 0.0
+    },
+    {
+      "case": "Motion blur",
+      "method": "Gaussian 3",
+      "psnr_db": 17.613,
+      "grid_psnr_db": 16.916,
+      "ink_f1": 0.6994,
+      "median_ms": 0.0318
+    },
+    {
+      "case": "Motion blur",
+      "method": "Median 3",
+      "psnr_db": 17.747,
+      "grid_psnr_db": 16.997,
+      "ink_f1": 0.7151,
+      "median_ms": 0.1013
+    },
+    {
+      "case": "Motion blur",
+      "method": "Bilateral 20",
+      "psnr_db": 17.851,
+      "grid_psnr_db": 17.102,
+      "ink_f1": 0.7144,
+      "median_ms": 2.1666
+    },
+    {
+      "case": "Motion blur",
+      "method": "Bilateral 50",
+      "psnr_db": 17.853,
+      "grid_psnr_db": 17.128,
+      "ink_f1": 0.7154,
+      "median_ms": 2.1739
+    }
+  ],
+  "thresholds": [
+    {
+      "case": "Uniform",
+      "method": "Otsu",
+      "ink_f1": 1.0,
+      "median_ms": 0.5642
+    },
+    {
+      "case": "Uniform",
+      "method": "Adaptive",
+      "ink_f1": 0.9612,
+      "median_ms": 2.2294
+    },
+    {
+      "case": "Gradient",
+      "method": "Otsu",
+      "ink_f1": 0.3067,
+      "median_ms": 0.2022
+    },
+    {
+      "case": "Gradient",
+      "method": "Adaptive",
+      "ink_f1": 0.9673,
+      "median_ms": 2.2554
+    },
+    {
+      "case": "Shadow",
+      "method": "Otsu",
+      "ink_f1": 0.3244,
+      "median_ms": 0.5292
+    },
+    {
+      "case": "Shadow",
+      "method": "Adaptive",
+      "ink_f1": 0.8768,
+      "median_ms": 2.237
+    }
+  ],
+  "adaptive_tuning": [
+    {
+      "C": 7,
+      "ink_f1": {
+        "Clean": 0.9528,
+        "Gaussian noise": 0.7485,
+        "Salt and pepper": 0.9494,
+        "Motion blur": 0.698,
+        "Gradient": 0.9571,
+        "Shadow": 0.868
+      },
+      "mean_ink_f1": 0.8623
+    },
+    {
+      "C": 10,
+      "ink_f1": {
+        "Clean": 0.9551,
+        "Gaussian noise": 0.8415,
+        "Salt and pepper": 0.9514,
+        "Motion blur": 0.7063,
+        "Gradient": 0.96,
+        "Shadow": 0.8775
+      },
+      "mean_ink_f1": 0.882
+    },
+    {
+      "C": 15,
+      "ink_f1": {
+        "Clean": 0.9592,
+        "Gaussian noise": 0.929,
+        "Salt and pepper": 0.9552,
+        "Motion blur": 0.7172,
+        "Gradient": 0.9627,
+        "Shadow": 0.8864
+      },
+      "mean_ink_f1": 0.9016
+    },
+    {
+      "C": 20,
+      "ink_f1": {
+        "Clean": 0.9624,
+        "Gaussian noise": 0.9563,
+        "Salt and pepper": 0.9586,
+        "Motion blur": 0.7266,
+        "Gradient": 0.962,
+        "Shadow": 0.8891
+      },
+      "mean_ink_f1": 0.9092
+    },
+    {
+      "C": 25,
+      "ink_f1": {
+        "Clean": 0.9642,
+        "Gaussian noise": 0.9633,
+        "Salt and pepper": 0.9604,
+        "Motion blur": 0.7413,
+        "Gradient": 0.9585,
+        "Shadow": 0.8895
+      },
+      "mean_ink_f1": 0.9129
+    },
+    {
+      "C": 30,
+      "ink_f1": {
+        "Clean": 0.967,
+        "Gaussian noise": 0.9643,
+        "Salt and pepper": 0.963,
+        "Motion blur": 0.7367,
+        "Gradient": 0.9519,
+        "Shadow": 0.8851
+      },
+      "mean_ink_f1": 0.9113
+    },
+    {
+      "C": 35,
+      "ink_f1": {
+        "Clean": 0.9683,
+        "Gaussian noise": 0.9647,
+        "Salt and pepper": 0.9638,
+        "Motion blur": 0.7251,
+        "Gradient": 0.9437,
+        "Shadow": 0.8797
+      },
+      "mean_ink_f1": 0.9075
+    },
+    {
+      "C": 40,
+      "ink_f1": {
+        "Clean": 0.967,
+        "Gaussian noise": 0.9638,
+        "Salt and pepper": 0.9623,
+        "Motion blur": 0.7065,
+        "Gradient": 0.9304,
+        "Shadow": 0.849
+      },
+      "mean_ink_f1": 0.8965
+    }
+  ],
+  "selected": {
+    "filter": "Median",
+    "kernel_size": 3,
+    "threshold": "Adaptive Gaussian",
+    "block_size": 31,
+    "C": 25,
+    "validation": [
+      {
+        "case": "Clean",
+        "ink_f1": 0.9642,
+        "median_ms": 2.9772
+      },
+      {
+        "case": "Gaussian noise",
+        "ink_f1": 0.9633,
+        "median_ms": 2.9226
+      },
+      {
+        "case": "Salt and pepper",
+        "ink_f1": 0.9604,
+        "median_ms": 3.1388
+      },
+      {
+        "case": "Motion blur",
+        "ink_f1": 0.7413,
+        "median_ms": 3.4211
+      },
+      {
+        "case": "Gradient",
+        "ink_f1": 0.9585,
+        "median_ms": 3.9609
+      },
+      {
+        "case": "Shadow",
+        "ink_f1": 0.8895,
+        "median_ms": 3.8037
+      }
+    ]
+  },
+  "opencv_version": "5.0.0",
+  "lighting": {
+    "gradient_min": 0.2,
+    "gradient_max": 1.0,
+    "shadow_gain": 0.28
+  }
+}

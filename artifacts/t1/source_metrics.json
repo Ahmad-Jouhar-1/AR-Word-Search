@@ -1,0 +1,161 @@
+{
+  "images": [
+    {
+      "name": "IMG_20261219_105216.jpg",
+      "width": 3072,
+      "height": 4096,
+      "preview_width": 540,
+      "preview_height": 720,
+      "read_ms": 81.838,
+      "preview_ms": 19.32
+    },
+    {
+      "name": "IMG_20261219_105241.jpg",
+      "width": 3072,
+      "height": 4096,
+      "preview_width": 540,
+      "preview_height": 720,
+      "read_ms": 88.313,
+      "preview_ms": 13.611
+    },
+    {
+      "name": "IMG_20261219_105258.jpg",
+      "width": 3072,
+      "height": 4096,
+      "preview_width": 540,
+      "preview_height": 720,
+      "read_ms": 82.892,
+      "preview_ms": 10.483
+    },
+    {
+      "name": "MVIMG_20261219_104855.jpg",
+      "width": 3072,
+      "height": 4096,
+      "preview_width": 540,
+      "preview_height": 720,
+      "read_ms": 81.382,
+      "preview_ms": 9.57
+    },
+    {
+      "name": "MVIMG_20261219_104909.jpg",
+      "width": 3072,
+      "height": 4096,
+      "preview_width": 540,
+      "preview_height": 720,
+      "read_ms": 84.235,
+      "preview_ms": 16.59
+    },
+    {
+      "name": "MVIMG_20261219_104924.jpg",
+      "width": 3072,
+      "height": 4096,
+      "preview_width": 540,
+      "preview_height": 720,
+      "read_ms": 85.143,
+      "preview_ms": 9.298
+    },
+    {
+      "name": "MVIMG_20261219_104935.jpg",
+      "width": 3072,
+      "height": 4096,
+      "preview_width": 540,
+      "preview_height": 720,
+      "read_ms": 97.686,
+      "preview_ms": 13.653
+    },
+    {
+      "name": "MVIMG_20261219_110210.jpg",
+      "width": 3072,
+      "height": 4096,
+      "preview_width": 540,
+      "preview_height": 720,
+      "read_ms": 81.566,
+      "preview_ms": 8.917
+    },
+    {
+      "name": "MVIMG_20261219_110227.jpg",
+      "width": 3072,
+      "height": 4096,
+      "preview_width": 540,
+      "preview_height": 720,
+      "read_ms": 86.241,
+      "preview_ms": 17.137
+    },
+    {
+      "name": "MVIMG_20261219_110331.jpg",
+      "width": 3072,
+      "height": 4096,
+      "preview_width": 540,
+      "preview_height": 720,
+      "read_ms": 78.464,
+      "preview_ms": 15.001
+    }
+  ],
+  "videos": [
+    {
+      "name": "Labtop_Camera_30_Frame.mp4",
+      "width": 1280,
+      "height": 720,
+      "preview_width": 1280,
+      "preview_height": 720,
+      "source_fps": 29.595,
+      "frame_count": 2182,
+      "sample_frames": 30,
+      "read_ms": 2.675,
+      "preview_ms": 0.941,
+      "processing_fps": 250.815
+    },
+    {
+      "name": "Mobile_Camera_60_Frame.mp4",
+      "width": 2160,
+      "height": 3840,
+      "preview_width": 405,
+      "preview_height": 720,
+      "source_fps": 56.054,
+      "frame_count": 3008,
+      "sample_frames": 30,
+      "read_ms": 64.359,
+      "preview_ms": 7.7,
+      "processing_fps": 13.603
+    }
+  ],
+  "playback": [
+    {
+      "name": "Labtop_Camera_30_Frame.mp4",
+      "mode": "all_frames",
+      "elapsed_seconds": 5.03,
+      "video_seconds": 4.494,
+      "shown_frames": 133,
+      "skipped_frames": 0,
+      "display_fps": 26.441
+    },
+    {
+      "name": "Mobile_Camera_60_Frame.mp4",
+      "mode": "all_frames",
+      "elapsed_seconds": 5.009,
+      "video_seconds": 1.231,
+      "shown_frames": 69,
+      "skipped_frames": 0,
+      "display_fps": 13.776
+    },
+    {
+      "name": "Labtop_Camera_30_Frame.mp4",
+      "mode": "realtime_skip",
+      "elapsed_seconds": 5.003,
+      "video_seconds": 4.967,
+      "shown_frames": 147,
+      "skipped_frames": 0,
+      "display_fps": 29.381
+    },
+    {
+      "name": "Mobile_Camera_60_Frame.mp4",
+      "mode": "realtime_skip",
+      "elapsed_seconds": 5.041,
+      "video_seconds": 4.817,
+      "shown_frames": 64,
+      "skipped_frames": 206,
+      "display_fps": 12.696
+    }
+  ],
+  "opencv_version": "5.0.0"
+}
