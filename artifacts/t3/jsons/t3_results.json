@@ -1,0 +1,3816 @@
+{
+    "rows": 12,
+    "cols": 12,
+    "coordinate_space": "T2_rectified_grid",
+    "index_base": 0,
+    "source": {
+        "grid_image": "artifacts/t2/images/rectified_grid.png",
+        "grid_data": "artifacts/t2/jsons/grid_data.json"
+    },
+    "rotation": {
+        "correction_angle": 0
+    },
+    "parameters": {
+        "recognition_method": "Template Matching + Holes",
+        "template_size": [
+            32,
+            32
+        ],
+        "hole_weight": 0.1,
+        "top_k": 3,
+        "max_mismatches": 2,
+        "max_score_gap": 0.05
+    },
+    "character_grid": [
+        [
+            "M",
+            "Q",
+            "L",
+            "E",
+            "X",
+            "V",
+            "G",
+            "I",
+            "O",
+            "C",
+            "A",
+            "H"
+        ],
+        [
+            "T",
+            "O",
+            "A",
+            "D",
+            "T",
+            "C",
+            "W",
+            "P",
+            "N",
+            "O",
+            "A",
+            "Q"
+        ],
+        [
+            "U",
+            "X",
+            "N",
+            "S",
+            "C",
+            "L",
+            "Y",
+            "B",
+            "G",
+            "R",
+            "Z",
+            "B"
+        ],
+        [
+            "S",
+            "L",
+            "Z",
+            "V",
+            "F",
+            "A",
+            "T",
+            "G",
+            "X",
+            "N",
+            "L",
+            "S"
+        ],
+        [
+            "Y",
+            "O",
+            "L",
+            "S",
+            "J",
+            "V",
+            "M",
+            "K",
+            "S",
+            "E",
+            "C",
+            "P"
+        ],
+        [
+            "N",
+            "F",
+            "W",
+            "P",
+            "S",
+            "E",
+            "Z",
+            "E",
+            "O",
+            "R",
+            "V",
+            "U"
+        ],
+        [
+            "F",
+            "F",
+            "Z",
+            "F",
+            "R",
+            "K",
+            "G",
+            "V",
+            "R",
+            "X",
+            "Q",
+            "L"
+        ],
+        [
+            "G",
+            "L",
+            "E",
+            "X",
+            "I",
+            "P",
+            "S",
+            "D",
+            "T",
+            "A",
+            "D",
+            "E"
+        ],
+        [
+            "C",
+            "D",
+            "N",
+            "B",
+            "S",
+            "I",
+            "S",
+            "R",
+            "E",
+            "I",
+            "S",
+            "N"
+        ],
+        [
+            "K",
+            "D",
+            "L",
+            "J",
+            "R",
+            "J",
+            "T",
+            "Y",
+            "O",
+            "R",
+            "G",
+            "R"
+        ],
+        [
+            "Z",
+            "E",
+            "D",
+            "T",
+            "Z",
+            "A",
+            "D",
+            "W",
+            "Z",
+            "P",
+            "H",
+            "E"
+        ],
+        [
+            "K",
+            "R",
+            "E",
+            "X",
+            "M",
+            "F",
+            "I",
+            "L",
+            "T",
+            "E",
+            "R",
+            "K"
+        ]
+    ],
+    "score_grid": [
+        [
+            0.6863933205604553,
+            0.707575261592865,
+            0.8264907002449036,
+            0.8328162431716919,
+            0.7333492636680603,
+            0.7882177233695984,
+            0.8106529712677002,
+            0.7270656228065491,
+            0.779179573059082,
+            0.8063557744026184,
+            0.8320372700691223,
+            0.810448944568634
+        ],
+        [
+            0.8608520030975342,
+            0.8593415021896362,
+            0.7980734705924988,
+            0.8572114109992981,
+            0.736761212348938,
+            0.792955756187439,
+            0.8204360008239746,
+            0.8698152303695679,
+            0.8159128427505493,
+            0.8159031867980957,
+            0.8094968199729919,
+            0.7152065634727478
+        ],
+        [
+            0.8463435769081116,
+            0.7620263695716858,
+            0.770731508731842,
+            0.7393965721130371,
+            0.8042106628417969,
+            0.8264907002449036,
+            0.7389159202575684,
+            0.845299243927002,
+            0.7918660044670105,
+            0.813705563545227,
+            0.7800190448760986,
+            0.8266609907150269
+        ],
+        [
+            0.7630273699760437,
+            0.8184782266616821,
+            0.7458146810531616,
+            0.8159473538398743,
+            0.8424050211906433,
+            0.8427393436431885,
+            0.8656455278396606,
+            0.7943551540374756,
+            0.7753247022628784,
+            0.8218985199928284,
+            0.8214597702026367,
+            0.7551263570785522
+        ],
+        [
+            0.7558352947235107,
+            0.8377621173858643,
+            0.8618929386138916,
+            0.7422739267349243,
+            0.7029502987861633,
+            0.8038393259048462,
+            0.7063085436820984,
+            0.7754183411598206,
+            0.7356001138687134,
+            0.8088675141334534,
+            0.7868929505348206,
+            0.7869614362716675
+        ],
+        [
+            0.7923433780670166,
+            0.8680077791213989,
+            0.8450142741203308,
+            0.8566099405288696,
+            0.7431012988090515,
+            0.8274981379508972,
+            0.8443732857704163,
+            0.8101253509521484,
+            0.8156278729438782,
+            0.8016524314880371,
+            0.8330460786819458,
+            0.8424456119537354
+        ],
+        [
+            0.8736359477043152,
+            0.8417922854423523,
+            0.8825836181640625,
+            0.8374118804931641,
+            0.8294410109519958,
+            0.7471197247505188,
+            0.8170949220657349,
+            0.8096930980682373,
+            0.7952616810798645,
+            0.8124921321868896,
+            0.7428804039955139,
+            0.8199456930160522
+        ],
+        [
+            0.7725253105163574,
+            0.8134284615516663,
+            0.8000613451004028,
+            0.8102771043777466,
+            0.7189323306083679,
+            0.8542811870574951,
+            0.7414404153823853,
+            0.7885540723800659,
+            0.7497771382331848,
+            0.8427394032478333,
+            0.8008913993835449,
+            0.7829214930534363
+        ],
+        [
+            0.7853862047195435,
+            0.8579186797142029,
+            0.7322127819061279,
+            0.8521007299423218,
+            0.7634122371673584,
+            0.7347279191017151,
+            0.7582312226295471,
+            0.8281763792037964,
+            0.8381326198577881,
+            0.7286059260368347,
+            0.7642719149589539,
+            0.8055285215377808
+        ],
+        [
+            0.793761670589447,
+            0.8068639636039734,
+            0.8328405022621155,
+            0.7072076797485352,
+            0.83254075050354,
+            0.6896631717681885,
+            0.8455248475074768,
+            0.8040305376052856,
+            0.818886399269104,
+            0.8270501494407654,
+            0.7353892922401428,
+            0.7696729302406311
+        ],
+        [
+            0.7383113503456116,
+            0.8387133479118347,
+            0.7989017367362976,
+            0.8462650775909424,
+            0.8641520142555237,
+            0.814155638217926,
+            0.8033664226531982,
+            0.8520008325576782,
+            0.8245021104812622,
+            0.8039696216583252,
+            0.8423252701759338,
+            0.854462742805481
+        ],
+        [
+            0.8380250930786133,
+            0.7962456941604614,
+            0.8391326069831848,
+            0.750655472278595,
+            0.6837510466575623,
+            0.818096935749054,
+            0.6815851926803589,
+            0.8355733752250671,
+            0.8561643958091736,
+            0.8413746953010559,
+            0.8354166746139526,
+            0.7888983488082886
+        ]
+    ],
+    "cells": [
+        {
+            "row": 0,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "M",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6863933205604553
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6001759171485901
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.586174726486206
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "Q",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.707575261592865
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5573291182518005
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5361726880073547
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "L",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8264907002449036
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6398011445999146
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6227474808692932
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8328162431716919
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.749407172203064
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6882814764976501
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "X",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7333492636680603
+                },
+                {
+                    "letter": "K",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7061851024627686
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5817866325378418
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "V",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7882177233695984
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5796994566917419
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5477503538131714
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8106529712677002
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7098395228385925
+                },
+                {
+                    "letter": "S",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.626776397228241
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "I",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.7270656228065491
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7071520686149597
+                },
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7059376239776611
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "O",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.779179573059082
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7627445459365845
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7550274133682251
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8063557744026184
+                },
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7091041803359985
+                },
+                {
+                    "letter": "L",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5913054347038269
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "A",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8320372700691223
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5192869901657104
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.4620059132575989
+                }
+            ]
+        },
+        {
+            "row": 0,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "H",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.810448944568634
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6883159875869751
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6205191016197205
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8608520030975342
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.6802533864974976
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6709277629852295
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "O",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8593415021896362
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7244338393211365
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6638253927230835
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "A",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7980734705924988
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5838592648506165
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.4923328459262848
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8572114109992981
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6824334263801575
+                },
+                {
+                    "letter": "O",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6753210425376892
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.736761212348938
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7336364984512329
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.72991544008255
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.792955756187439
+                },
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.739475429058075
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6274393796920776
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "W",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8204360008239746
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.4408209025859833
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.4073030948638916
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8698152303695679
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7409437894821167
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6180780529975891
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "N",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8159128427505493
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7385687232017517
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6074345111846924
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "O",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8159031867980957
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7465636134147644
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7276096343994141
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "A",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8094968199729919
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5443984866142273
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.4537773132324219
+                }
+            ]
+        },
+        {
+            "row": 1,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "Q",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7152065634727478
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.5239233374595642
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5123324394226074
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "U",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8463435769081116
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.7167268991470337
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.632459843158722
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "X",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7620263695716858
+                },
+                {
+                    "letter": "K",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.731390118598938
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.590926468372345
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "N",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.770731508731842
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6579464673995972
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5804633498191833
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "S",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7393965721130371
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6713030934333801
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6242564916610718
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8042106628417969
+                },
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6963732838630676
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5911864638328552
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "L",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8264907002449036
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6478936076164246
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6398012638092041
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "Y",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7389159202575684
+                },
+                {
+                    "letter": "V",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6446726322174072
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.4969600439071655
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "B",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.845299243927002
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6459133863449097
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6311957478523255
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "G",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7918660044670105
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7319690585136414
+                },
+                {
+                    "letter": "S",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6419593691825867
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "R",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.813705563545227
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7353277206420898
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6053321361541748
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "Z",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7800190448760986
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.605789303779602
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.5705528855323792
+                }
+            ]
+        },
+        {
+            "row": 2,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "B",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8266609907150269
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6703739404678345
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6367948889732361
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "S",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7630273699760437
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6295989751815796
+                },
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6045458316802979
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "L",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8184782266616821
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.652482271194458
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6342641711235046
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7458146810531616
+                },
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7203845381736755
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7196711301803589
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "V",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8159473538398743
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5696823596954346
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5371747612953186
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8424050211906433
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7749778628349304
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7018373250961304
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "A",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8427393436431885
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.534010648727417
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.4569707214832306
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8656455278396606
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.6922669410705566
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6297490000724792
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "G",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7943551540374756
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6677315831184387
+                },
+                {
+                    "letter": "S",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6134064793586731
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "X",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7753247022628784
+                },
+                {
+                    "letter": "K",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6984385848045349
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5699571371078491
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "N",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8218985199928284
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7282646298408508
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6417878866195679
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "L",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8214597702026367
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6453219056129456
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.630831241607666
+                }
+            ]
+        },
+        {
+            "row": 3,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "S",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7551263570785522
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6729690432548523
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.611498236656189
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "Y",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7558352947235107
+                },
+                {
+                    "letter": "V",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6468561291694641
+                },
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5226371884346008
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "O",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8377621173858643
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7207012176513672
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6962454915046692
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "L",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8618929386138916
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6937013864517212
+                },
+                {
+                    "letter": "U",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.6291873455047607
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "S",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7422739267349243
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6559861302375793
+                },
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6307780146598816
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "J",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7029502987861633
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5854372978210449
+                },
+                {
+                    "letter": "S",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5739763975143433
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "V",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8038393259048462
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5684676766395569
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5432842373847961
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "M",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7063085436820984
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6508474946022034
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6392818093299866
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "K",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7754183411598206
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6178416609764099
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5745775699615479
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "S",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7356001138687134
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6494336724281311
+                },
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.629031777381897
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8088675141334534
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7130962610244751
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6921260952949524
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7868929505348206
+                },
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7431761026382446
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.645821213722229
+                }
+            ]
+        },
+        {
+            "row": 4,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7869614362716675
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6650039553642273
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6297805309295654
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "N",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7923433780670166
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7130501866340637
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6183751225471497
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8680077791213989
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7964664101600647
+                },
+                {
+                    "letter": "L",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.6087808012962341
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "W",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8450142741203308
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.4616737365722656
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.42584264278411865
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8566099405288696
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7322505712509155
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6185421347618103
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "S",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7431012988090515
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5802715420722961
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5721467733383179
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8274981379508972
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7372892498970032
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6804781556129456
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "Z",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8443732857704163
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7003892064094543
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6248659491539001
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8101253509521484
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7833932638168335
+                },
+                {
+                    "letter": "L",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6816667914390564
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "O",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8156278729438782
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7455287575721741
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6898134350776672
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "R",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8016524314880371
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.621576726436615
+                },
+                {
+                    "letter": "K",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5200913190841675
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "V",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8330460786819458
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5612384676933289
+                },
+                {
+                    "letter": "U",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.544137716293335
+                }
+            ]
+        },
+        {
+            "row": 5,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "U",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8424456119537354
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.6776614785194397
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6545575499534607
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "F",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8736359477043152
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.772071897983551
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6166242003440857
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8417922854423523
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7398462891578674
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6927823662757874
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "Z",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8825836181640625
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7196372151374817
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6391743421554565
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8374118804931641
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7417966723442078
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6891442775726319
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8294410109519958
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7879399657249451
+                },
+                {
+                    "letter": "B",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6585145235061646
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "K",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7471197247505188
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6087121367454529
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5529515147209167
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8170949220657349
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6820152997970581
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6384673714637756
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "V",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8096930980682373
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6043248772621155
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5392265319824219
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "R",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7952616810798645
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6718916296958923
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5615105032920837
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "X",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8124921321868896
+                },
+                {
+                    "letter": "K",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6666246652603149
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5778586864471436
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "Q",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7428804039955139
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5395143032073975
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.535248875617981
+                }
+            ]
+        },
+        {
+            "row": 6,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "L",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8199456930160522
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6341027617454529
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6262719631195068
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7725253105163574
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6944640874862671
+                },
+                {
+                    "letter": "S",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6161069869995117
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "L",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8134284615516663
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6478936076164246
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6398010849952698
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8000613451004028
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.737616777420044
+                },
+                {
+                    "letter": "L",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6564780473709106
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "X",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8102771043777466
+                },
+                {
+                    "letter": "K",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6452438831329346
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5580582022666931
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "I",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.7189323306083679
+                },
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7092788815498352
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7034749388694763
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8542811870574951
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7215046286582947
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6126861572265625
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "S",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7414404153823853
+                },
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.608475923538208
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5990048050880432
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "D",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7885540723800659
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6503329873085022
+                },
+                {
+                    "letter": "O",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6478338837623596
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7497771382331848
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7224058508872986
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6991744041442871
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "A",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8427394032478333
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5293376445770264
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.45204928517341614
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "D",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8008913993835449
+                },
+                {
+                    "letter": "O",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6739279627799988
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6580342650413513
+                }
+            ]
+        },
+        {
+            "row": 7,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7829214930534363
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7376339435577393
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6569788455963135
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7853862047195435
+                },
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6813509464263916
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5883730053901672
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8579186797142029
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6931053996086121
+                },
+                {
+                    "letter": "O",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6813289523124695
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "N",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7322127819061279
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6426659822463989
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6380840539932251
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "B",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8521007299423218
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6498634457588196
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6092360258102417
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "S",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7634122371673584
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6578517556190491
+                },
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.617933452129364
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "I",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.7347279191017151
+                },
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6971250772476196
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6894776821136475
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "S",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7582312226295471
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5913652777671814
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5685951709747314
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "R",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8281763792037964
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6640836596488953
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5542670488357544
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8381326198577881
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7510585784912109
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6573984622955322
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "I",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.7286059260368347
+                },
+                {
+                    "letter": "T",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.7188957333564758
+                },
+                {
+                    "letter": "J",
+                    "font": "PIL_Times_New_Roman",
+                    "score": 0.6760960221290588
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "S",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7642719149589539
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6113892197608948
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5863080024719238
+                }
+            ]
+        },
+        {
+            "row": 8,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "N",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8055285215377808
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6950685381889343
+                },
+                {
+                    "letter": "M",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6077293157577515
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "K",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.793761670589447
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6726784706115723
+                },
+                {
+                    "letter": "X",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6286423206329346
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "D",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8068639636039734
+                },
+                {
+                    "letter": "O",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6788011193275452
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6628307104110718
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "L",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8328405022621155
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.673321545124054
+                },
+                {
+                    "letter": "U",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.6616565585136414
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "J",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7072076797485352
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5842211842536926
+                },
+                {
+                    "letter": "S",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.578354001045227
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "R",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.83254075050354
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6211025714874268
+                },
+                {
+                    "letter": "K",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.5642081737518311
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "J",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6896631717681885
+                },
+                {
+                    "letter": "S",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5526280999183655
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.544802188873291
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8455248475074768
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.6739664673805237
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6573904752731323
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "Y",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8040305376052856
+                },
+                {
+                    "letter": "V",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6884421706199646
+                },
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5405052900314331
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "O",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.818886399269104
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7605436444282532
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7582364082336426
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "R",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8270501494407654
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7338850498199463
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5958977341651917
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "G",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7353892922401428
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.716713011264801
+                },
+                {
+                    "letter": "S",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6387404203414917
+                }
+            ]
+        },
+        {
+            "row": 9,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7696729302406311
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7352985739707947
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6087541580200195
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7383113503456116
+                },
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7290921211242676
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.7229966521263123
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8387133479118347
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7527201175689697
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6873028874397278
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "D",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7989017367362976
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6596785187721252
+                },
+                {
+                    "letter": "O",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6571896076202393
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8462650775909424
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.6685066223144531
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6581476330757141
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "Z",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8641520142555237
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6984938979148865
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6431418061256409
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "A",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.814155638217926
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5722165703773499
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.4649990499019623
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "D",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8033664226531982
+                },
+                {
+                    "letter": "O",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6756249070167542
+                },
+                {
+                    "letter": "Q",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.65967857837677
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "W",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8520008325576782
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.43160393834114075
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.40003830194473267
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "Z",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8245021104812622
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6436496376991272
+                },
+                {
+                    "letter": "X",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.5908551812171936
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8039696216583252
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6735599040985107
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5930157899856567
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "H",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8423252701759338
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7097038626670837
+                },
+                {
+                    "letter": "U",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6378853917121887
+                }
+            ]
+        },
+        {
+            "row": 10,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.854462742805481
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7632907032966614
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6921778917312622
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 0,
+            "candidates": [
+                {
+                    "letter": "K",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8380250930786133
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.63328617811203
+                },
+                {
+                    "letter": "R",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.575927221775055
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 1,
+            "candidates": [
+                {
+                    "letter": "R",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7962456941604614
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6976848840713501
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5741089582443237
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 2,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8391326069831848
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7548134922981262
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6821212768554688
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 3,
+            "candidates": [
+                {
+                    "letter": "X",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.750655472278595
+                },
+                {
+                    "letter": "K",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7402505278587341
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.5827577710151672
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 4,
+            "candidates": [
+                {
+                    "letter": "M",
+                    "font": "PIL_Courier_New_Bold",
+                    "score": 0.6837510466575623
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6135956048965454
+                },
+                {
+                    "letter": "H",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6119375228881836
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 5,
+            "candidates": [
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.818096935749054
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7612586617469788
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6874653935432434
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 6,
+            "candidates": [
+                {
+                    "letter": "I",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.6815851926803589
+                },
+                {
+                    "letter": "Z",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6610330939292908
+                },
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6526781916618347
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 7,
+            "candidates": [
+                {
+                    "letter": "L",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8355733752250671
+                },
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6478474140167236
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6438832879066467
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 8,
+            "candidates": [
+                {
+                    "letter": "T",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.8561643958091736
+                },
+                {
+                    "letter": "I",
+                    "font": "PIL_Times_New_Roman_Bold",
+                    "score": 0.6845806241035461
+                },
+                {
+                    "letter": "Y",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6698701977729797
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 9,
+            "candidates": [
+                {
+                    "letter": "E",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8413746953010559
+                },
+                {
+                    "letter": "F",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.7509521842002869
+                },
+                {
+                    "letter": "C",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6856910586357117
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 10,
+            "candidates": [
+                {
+                    "letter": "R",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.8354166746139526
+                },
+                {
+                    "letter": "P",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6888834834098816
+                },
+                {
+                    "letter": "D",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.5853772163391113
+                }
+            ]
+        },
+        {
+            "row": 11,
+            "col": 11,
+            "candidates": [
+                {
+                    "letter": "K",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.7888983488082886
+                },
+                {
+                    "letter": "N",
+                    "font": "PIL_Arial_Bold",
+                    "score": 0.6731696724891663
+                },
+                {
+                    "letter": "X",
+                    "font": "PIL_Calibri_Bold",
+                    "score": 0.6298519968986511
+                }
+            ]
+        }
+    ],
+    "word_results": {
+        "CAMERA": {
+            "status": "Found",
+            "count": 1,
+            "matches": [
+                {
+                    "word": "CAMERA",
+                    "start": [
+                        2,
+                        4
+                    ],
+                    "end": [
+                        7,
+                        9
+                    ],
+                    "direction": "DOWN_RIGHT",
+                    "path": [
+                        [
+                            2,
+                            4
+                        ],
+                        [
+                            3,
+                            5
+                        ],
+                        [
+                            4,
+                            6
+                        ],
+                        [
+                            5,
+                            7
+                        ],
+                        [
+                            6,
+                            8
+                        ],
+                        [
+                            7,
+                            9
+                        ]
+                    ],
+                    "mismatches": 0,
+                    "corrections": [],
+                    "match_type": "Exact",
+                    "display_status": "Found"
+                }
+            ],
+            "display_status": "Found"
+        },
+        "PIXEL": {
+            "status": "Found",
+            "count": 1,
+            "matches": [
+                {
+                    "word": "PIXEL",
+                    "start": [
+                        7,
+                        5
+                    ],
+                    "end": [
+                        7,
+                        1
+                    ],
+                    "direction": "LEFT",
+                    "path": [
+                        [
+                            7,
+                            5
+                        ],
+                        [
+                            7,
+                            4
+                        ],
+                        [
+                            7,
+                            3
+                        ],
+                        [
+                            7,
+                            2
+                        ],
+                        [
+                            7,
+                            1
+                        ]
+                    ],
+                    "mismatches": 0,
+                    "corrections": [],
+                    "match_type": "Exact",
+                    "display_status": "Found"
+                }
+            ],
+            "display_status": "Found"
+        },
+        "KERNEL": {
+            "status": "Found",
+            "count": 1,
+            "matches": [
+                {
+                    "word": "KERNEL",
+                    "start": [
+                        11,
+                        11
+                    ],
+                    "end": [
+                        6,
+                        11
+                    ],
+                    "direction": "UP",
+                    "path": [
+                        [
+                            11,
+                            11
+                        ],
+                        [
+                            10,
+                            11
+                        ],
+                        [
+                            9,
+                            11
+                        ],
+                        [
+                            8,
+                            11
+                        ],
+                        [
+                            7,
+                            11
+                        ],
+                        [
+                            6,
+                            11
+                        ]
+                    ],
+                    "mismatches": 0,
+                    "corrections": [],
+                    "match_type": "Exact",
+                    "display_status": "Found"
+                }
+            ],
+            "display_status": "Found"
+        },
+        "FILTER": {
+            "status": "Found",
+            "count": 1,
+            "matches": [
+                {
+                    "word": "FILTER",
+                    "start": [
+                        11,
+                        5
+                    ],
+                    "end": [
+                        11,
+                        10
+                    ],
+                    "direction": "RIGHT",
+                    "path": [
+                        [
+                            11,
+                            5
+                        ],
+                        [
+                            11,
+                            6
+                        ],
+                        [
+                            11,
+                            7
+                        ],
+                        [
+                            11,
+                            8
+                        ],
+                        [
+                            11,
+                            9
+                        ],
+                        [
+                            11,
+                            10
+                        ]
+                    ],
+                    "mismatches": 0,
+                    "corrections": [],
+                    "match_type": "Exact",
+                    "display_status": "Found"
+                }
+            ],
+            "display_status": "Found"
+        },
+        "CORNER": {
+            "status": "Found",
+            "count": 1,
+            "matches": [
+                {
+                    "word": "CORNER",
+                    "start": [
+                        0,
+                        9
+                    ],
+                    "end": [
+                        5,
+                        9
+                    ],
+                    "direction": "DOWN",
+                    "path": [
+                        [
+                            0,
+                            9
+                        ],
+                        [
+                            1,
+                            9
+                        ],
+                        [
+                            2,
+                            9
+                        ],
+                        [
+                            3,
+                            9
+                        ],
+                        [
+                            4,
+                            9
+                        ],
+                        [
+                            5,
+                            9
+                        ]
+                    ],
+                    "mismatches": 0,
+                    "corrections": [],
+                    "match_type": "Exact",
+                    "display_status": "Found"
+                }
+            ],
+            "display_status": "Found"
+        },
+        "VISION": {
+            "status": "Found",
+            "count": 1,
+            "matches": [
+                {
+                    "word": "VISION",
+                    "start": [
+                        0,
+                        5
+                    ],
+                    "end": [
+                        5,
+                        0
+                    ],
+                    "direction": "DOWN_LEFT",
+                    "path": [
+                        [
+                            0,
+                            5
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            2,
+                            3
+                        ],
+                        [
+                            3,
+                            2
+                        ],
+                        [
+                            4,
+                            1
+                        ],
+                        [
+                            5,
+                            0
+                        ]
+                    ],
+                    "mismatches": 2,
+                    "corrections": [
+                        {
+                            "position": [
+                                1,
+                                4
+                            ],
+                            "letter": "I",
+                            "predicted": "T",
+                            "rank": 3,
+                            "score": 0.72991544008255,
+                            "score_gap": 0.0068457722663879395,
+                            "mismatch": 1
+                        },
+                        {
+                            "position": [
+                                3,
+                                2
+                            ],
+                            "letter": "I",
+                            "predicted": "Z",
+                            "rank": 3,
+                            "score": 0.7196711301803589,
+                            "score_gap": 0.026143550872802734,
+                            "mismatch": 1
+                        }
+                    ],
+                    "match_type": "Tolerant",
+                    "display_status": "Found with Doubt"
+                }
+            ],
+            "display_status": "Found with Doubt"
+        },
+        "MATRIX": {
+            "status": "Found",
+            "count": 1,
+            "matches": [
+                {
+                    "word": "MATRIX",
+                    "start": [
+                        11,
+                        4
+                    ],
+                    "end": [
+                        6,
+                        9
+                    ],
+                    "direction": "UP_RIGHT",
+                    "path": [
+                        [
+                            11,
+                            4
+                        ],
+                        [
+                            10,
+                            5
+                        ],
+                        [
+                            9,
+                            6
+                        ],
+                        [
+                            8,
+                            7
+                        ],
+                        [
+                            7,
+                            8
+                        ],
+                        [
+                            6,
+                            9
+                        ]
+                    ],
+                    "mismatches": 1,
+                    "corrections": [
+                        {
+                            "position": [
+                                7,
+                                8
+                            ],
+                            "letter": "I",
+                            "predicted": "T",
+                            "rank": 2,
+                            "score": 0.7224058508872986,
+                            "score_gap": 0.02737128734588623,
+                            "mismatch": 1
+                        }
+                    ],
+                    "match_type": "Tolerant",
+                    "display_status": "Found with Doubt"
+                }
+            ],
+            "display_status": "Found with Doubt"
+        },
+        "EDGE": {
+            "status": "Found",
+            "count": 1,
+            "matches": [
+                {
+                    "word": "EDGE",
+                    "start": [
+                        8,
+                        8
+                    ],
+                    "end": [
+                        5,
+                        5
+                    ],
+                    "direction": "UP_LEFT",
+                    "path": [
+                        [
+                            8,
+                            8
+                        ],
+                        [
+                            7,
+                            7
+                        ],
+                        [
+                            6,
+                            6
+                        ],
+                        [
+                            5,
+                            5
+                        ]
+                    ],
+                    "mismatches": 0,
+                    "corrections": [],
+                    "match_type": "Exact",
+                    "display_status": "Found"
+                }
+            ],
+            "display_status": "Found"
+        },
+        "ROBOT": {
+            "status": "Not Found",
+            "count": 0,
+            "matches": [],
+            "display_status": "Not Found"
+        }
+    }
+}
