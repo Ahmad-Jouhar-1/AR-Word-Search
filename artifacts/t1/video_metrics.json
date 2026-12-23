@@ -1,137 +1,77 @@
 {
   "images": [
     {
-      "name": "EN_02_Moderate_Rectangular_Shadow.jpg",
-      "width": 3072,
-      "height": 4096,
+      "name": "8.jpg",
+      "width": 1920,
+      "height": 2560,
       "preview_width": 540,
       "preview_height": 720,
-      "read_ms": 126.352,
-      "preview_ms": 11.41
+      "read_ms": 50.613,
+      "preview_ms": 14.473
     }
   ],
   "videos": [
     {
-      "name": "Labtop_Camera_30_Frame.mp4",
-      "width": 1280,
-      "height": 720,
-      "preview_width": 1280,
-      "preview_height": 720,
-      "read_ms": 2.473,
-      "preview_ms": 1.095,
-      "source_fps": 29.595,
-      "sample_frames": 30,
-      "processing_fps": 278.249
-    },
-    {
-      "name": "Mobile_Camera_60_Frame.mp4",
-      "width": 2160,
-      "height": 3840,
-      "preview_width": 405,
-      "preview_height": 720,
-      "read_ms": 66.317,
-      "preview_ms": 6.968,
-      "source_fps": 56.054,
-      "sample_frames": 30,
-      "processing_fps": 13.422
-    },
-    {
-      "name": "VID_20261214_123501.mp4",
+      "name": "Occ.mp4",
       "width": 720,
       "height": 1280,
       "preview_width": 405,
       "preview_height": 720,
-      "read_ms": 6.501,
-      "preview_ms": 2.515,
-      "source_fps": 30.02,
+      "read_ms": 5.074,
+      "preview_ms": 2.1,
+      "source_fps": 29.921,
       "sample_frames": 30,
-      "processing_fps": 113.422
+      "processing_fps": 136.851
     },
     {
-      "name": "VID_20261214_173614.mp4",
+      "name": "rotation.mp4",
       "width": 720,
       "height": 1280,
       "preview_width": 405,
       "preview_height": 720,
-      "read_ms": 6.369,
-      "preview_ms": 2.029,
-      "source_fps": 30.02,
+      "read_ms": 5.135,
+      "preview_ms": 2.04,
+      "source_fps": 24.905,
       "sample_frames": 30,
-      "processing_fps": 118.888
+      "processing_fps": 140.483
     }
   ],
   "playback": [
     {
-      "name": "Labtop_Camera_30_Frame.mp4",
+      "name": "Occ.mp4",
       "mode": "All Frames",
-      "elapsed_seconds": 5.014,
-      "video_seconds": 3.616,
-      "processed_frames": 107,
+      "elapsed_seconds": 5.015,
+      "video_seconds": 4.946,
+      "processed_frames": 148,
       "skipped_frames": 0,
-      "processed_fps": 21.339
+      "processed_fps": 29.51
     },
     {
-      "name": "Mobile_Camera_60_Frame.mp4",
+      "name": "rotation.mp4",
       "mode": "All Frames",
-      "elapsed_seconds": 5.051,
-      "video_seconds": 1.142,
-      "processed_frames": 64,
+      "elapsed_seconds": 5.034,
+      "video_seconds": 4.899,
+      "processed_frames": 122,
       "skipped_frames": 0,
-      "processed_fps": 12.67
+      "processed_fps": 24.234
     },
     {
-      "name": "VID_20261214_123501.mp4",
-      "mode": "All Frames",
-      "elapsed_seconds": 5.041,
-      "video_seconds": 3.531,
-      "processed_frames": 106,
-      "skipped_frames": 0,
-      "processed_fps": 21.029
-    },
-    {
-      "name": "VID_20261214_173614.mp4",
-      "mode": "All Frames",
-      "elapsed_seconds": 5.0,
-      "video_seconds": 3.531,
-      "processed_frames": 106,
-      "skipped_frames": 0,
-      "processed_fps": 21.198
-    },
-    {
-      "name": "Labtop_Camera_30_Frame.mp4",
+      "name": "Occ.mp4",
       "mode": "Realtime Skip",
-      "elapsed_seconds": 5.002,
-      "video_seconds": 4.967,
-      "processed_frames": 147,
+      "elapsed_seconds": 5.03,
+      "video_seconds": 5.013,
+      "processed_frames": 150,
       "skipped_frames": 0,
-      "processed_fps": 29.386
+      "processed_fps": 29.821
     },
     {
-      "name": "Mobile_Camera_60_Frame.mp4",
+      "name": "rotation.mp4",
       "mode": "Realtime Skip",
-      "elapsed_seconds": 5.052,
-      "video_seconds": 4.799,
-      "processed_frames": 60,
-      "skipped_frames": 209,
-      "processed_fps": 11.876
-    },
-    {
-      "name": "VID_20261214_123501.mp4",
-      "mode": "Realtime Skip",
-      "elapsed_seconds": 5.003,
-      "video_seconds": 4.963,
-      "processed_frames": 149,
+      "elapsed_seconds": 5.037,
+      "video_seconds": 5.019,
+      "processed_frames": 125,
       "skipped_frames": 0,
-      "processed_fps": 29.783
-    },
-    {
-      "name": "VID_20261214_173614.mp4",
-      "mode": "Realtime Skip",
-      "elapsed_seconds": 5.009,
-      "video_seconds": 4.963,
-      "processed_frames": 149,
-      "skipped_frames": 0,
-      "processed_fps": 29.749
+      "processed_fps": 24.818
     }
   ]
 }
