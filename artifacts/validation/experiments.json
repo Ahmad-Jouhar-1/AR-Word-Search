@@ -1,0 +1,293 @@
+{
+  "images": {
+    "counts": {
+      "full": 47,
+      "reported_paths": 378,
+      "partial": 2,
+      "reported_partial_paths": 5
+    },
+    "confusion": {
+      "en": {
+        "cells": 2000,
+        "accuracy": 0.988,
+        "top_errors": [
+          [
+            "G",
+            "C",
+            11
+          ],
+          [
+            "E",
+            "F",
+            7
+          ],
+          [
+            "O",
+            "Q",
+            3
+          ],
+          [
+            "X",
+            "K",
+            1
+          ],
+          [
+            "E",
+            "C",
+            1
+          ],
+          [
+            "O",
+            "D",
+            1
+          ]
+        ]
+      },
+      "ar": {
+        "cells": 2100,
+        "accuracy": 0.9938095238095238,
+        "top_errors": [
+          [
+            "ث",
+            "ت",
+            3
+          ],
+          [
+            "ش",
+            "س",
+            2
+          ],
+          [
+            "ي",
+            "ر",
+            1
+          ],
+          [
+            "ل",
+            "ا",
+            1
+          ],
+          [
+            "س",
+            "ب",
+            1
+          ],
+          [
+            "ع",
+            "م",
+            1
+          ],
+          [
+            "ي",
+            "ل",
+            1
+          ],
+          [
+            "ي",
+            "د",
+            1
+          ],
+          [
+            "ر",
+            "د",
+            1
+          ],
+          [
+            "ش",
+            "ض",
+            1
+          ]
+        ]
+      }
+    },
+    "incorrect_word_paths": []
+  },
+  "experiments": {
+    "filter_comparison": [
+      {
+        "filter": "Gaussian",
+        "psnr": 19.64718149652555,
+        "median_ms": 0.07480000203941017,
+        "accuracy": 0.97
+      },
+      {
+        "filter": "Median",
+        "psnr": 24.756448865873615,
+        "median_ms": 0.04610000178217888,
+        "accuracy": 0.98
+      },
+      {
+        "filter": "Bilateral",
+        "psnr": 18.387565509152974,
+        "median_ms": 1.412550001987256,
+        "accuracy": 0.86
+      }
+    ],
+    "threshold_f1": {
+      "Otsu": 0.2963075191550149,
+      "Adaptive": 0.9033322335862751
+    },
+    "motion_blur": [
+      {
+        "length": 1,
+        "accuracy": 0.99
+      },
+      {
+        "length": 3,
+        "accuracy": 0.99
+      },
+      {
+        "length": 5,
+        "accuracy": 0.99
+      },
+      {
+        "length": 9,
+        "accuracy": 0.51
+      },
+      {
+        "length": 13,
+        "accuracy": 0.18
+      }
+    ],
+    "cell_size": [
+      {
+        "language": "en",
+        "cell_px": 6,
+        "accuracy": 0.19,
+        "found": 0
+      },
+      {
+        "language": "en",
+        "cell_px": 8,
+        "accuracy": 0.49,
+        "found": 2
+      },
+      {
+        "language": "en",
+        "cell_px": 10,
+        "accuracy": 0.61,
+        "found": 1
+      },
+      {
+        "language": "en",
+        "cell_px": 12,
+        "accuracy": 0.89,
+        "found": 8
+      },
+      {
+        "language": "en",
+        "cell_px": 16,
+        "accuracy": 0.96,
+        "found": 8
+      },
+      {
+        "language": "en",
+        "cell_px": 20,
+        "accuracy": 0.98,
+        "found": 8
+      },
+      {
+        "language": "en",
+        "cell_px": 30,
+        "accuracy": 0.98,
+        "found": 8
+      },
+      {
+        "language": "en",
+        "cell_px": 40,
+        "accuracy": 0.99,
+        "found": 8
+      },
+      {
+        "language": "ar",
+        "cell_px": 6,
+        "accuracy": 0.28,
+        "found": 0
+      },
+      {
+        "language": "ar",
+        "cell_px": 8,
+        "accuracy": 0.38,
+        "found": 1
+      },
+      {
+        "language": "ar",
+        "cell_px": 10,
+        "accuracy": 0.51,
+        "found": 4
+      },
+      {
+        "language": "ar",
+        "cell_px": 12,
+        "accuracy": 0.65,
+        "found": 5
+      },
+      {
+        "language": "ar",
+        "cell_px": 16,
+        "accuracy": 0.86,
+        "found": 6
+      },
+      {
+        "language": "ar",
+        "cell_px": 20,
+        "accuracy": 0.98,
+        "found": 8
+      },
+      {
+        "language": "ar",
+        "cell_px": 30,
+        "accuracy": 0.99,
+        "found": 9
+      },
+      {
+        "language": "ar",
+        "cell_px": 40,
+        "accuracy": 1.0,
+        "found": 9
+      }
+    ],
+    "perspective": [
+      {
+        "perspective_squeeze": 0,
+        "detected": true,
+        "rows": 12,
+        "cols": 8,
+        "rmse_px": 2.146939577789586,
+        "camera_found": true
+      },
+      {
+        "perspective_squeeze": 0.15,
+        "detected": true,
+        "rows": 12,
+        "cols": 8,
+        "rmse_px": 3.094592541274442,
+        "camera_found": true
+      },
+      {
+        "perspective_squeeze": 0.3,
+        "detected": true,
+        "rows": 12,
+        "cols": 8,
+        "rmse_px": 4.359621357723959,
+        "camera_found": true
+      },
+      {
+        "perspective_squeeze": 0.45,
+        "detected": true,
+        "rows": 12,
+        "cols": 8,
+        "rmse_px": 4.567352242479122,
+        "camera_found": true
+      },
+      {
+        "perspective_squeeze": 0.6,
+        "detected": true,
+        "rows": 12,
+        "cols": 8,
+        "rmse_px": 4.052082942835425,
+        "camera_found": true
+      }
+    ]
+  }
+}

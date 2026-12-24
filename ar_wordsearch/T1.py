@@ -1,4 +1,5 @@
 import argparse
+import sys
 from collections import deque
 from datetime import datetime
 from math import isfinite
@@ -35,7 +36,7 @@ class VideoSource:
             extensions = IMAGE_EXTENSIONS | VIDEO_EXTENSIONS
             if path.is_dir():
                 self.files = sorted(
-                    p for p in path.iterdir() if p.is_file() and p.suffix.lower() in extensions
+                    p for p in path.rglob("*") if p.is_file() and p.suffix.lower() in extensions
                 )
             else:
                 self.files = [path] if path.suffix.lower() in extensions else []
@@ -47,10 +48,18 @@ class VideoSource:
         self.name = f'Camera {index}'
         self.is_image = False
         self.capture = cv2.VideoCapture(index)
+        if not self.capture.isOpened() and sys.platform == "win32":
+            for backend in (cv2.CAP_DSHOW, cv2.CAP_MSMF):
+                self.capture.release()
+                self.capture = cv2.VideoCapture(index, backend)
+                if self.capture.isOpened():
+                    break
         self.check_capture()
         self.capture.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
         self.capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
         self.fps = self.capture.get(cv2.CAP_PROP_FPS)
+        if not isfinite(self.fps) or self.fps <= 0:
+            self.fps = 30
 
     def open_file(self):
         self.release()
@@ -81,10 +90,14 @@ class VideoSource:
             if not self.image_pending:
                 return False, None
             self.image_pending = False
-            frame = cv2.imread(str(self.files[self.index]))
+            frame = cv2.imdecode(np.fromfile(self.files[self.index], dtype=np.uint8), cv2.IMREAD_COLOR)
             return frame is not None, frame
         if self.is_camera:
-            return self.capture.read()
+            for _ in range(3):
+                ok, frame = self.capture.read()
+                if ok:
+                    return True, frame
+            return False, None
 
         if realtime and self.playback_start is not None:
             target = int((perf_counter() - self.playback_start) * self.fps)

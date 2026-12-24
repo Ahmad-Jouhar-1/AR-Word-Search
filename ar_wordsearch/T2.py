@@ -9,7 +9,7 @@ def find_candidates(binary):
     contours, _ = cv.findContours(binary, cv.RETR_TREE, cv.CHAIN_APPROX_SIMPLE)
     candidates = []
     for contour in contours:
-        if cv.contourArea(contour) < 0.005 * binary.size:
+        if cv.contourArea(contour) < 0.0015 * binary.size:
             continue
         perimeter = cv.arcLength(contour, True)
         approx = cv.approxPolyDP(contour, 0.02 * perimeter, True)
@@ -31,7 +31,7 @@ def angle_difference(a, b):
 
 def line_pairs(lines, binary):
     pairs = []
-    min_distance = 0.14 * min(binary.shape)
+    min_distance = 0.045 * min(binary.shape)
     if lines is None:
         return pairs
     for l1, l2 in combinations(lines, 2):
@@ -50,7 +50,7 @@ def line_pairs(lines, binary):
 
 
 def remove_duplicate_lines(lines, angle_threshold=3,
-                           distance_threshold=3, overlap_threshold=0.80):
+                           distance_threshold=3, overlap_threshold=0.80, max_lines=28):
     if lines is None:
         return None
     lines = np.asarray(lines).reshape(-1, 4)
@@ -62,7 +62,7 @@ def remove_duplicate_lines(lines, angle_threshold=3,
     # Longest lines first
     indices = np.argsort(lengths)[::-1]
     unique_lines = []
-    for i in indices:
+    for i in indices[:80]:
         line = lines[i]
         angle = line_angle(line)
         midpoint = line.reshape(2, 2).mean(axis=0)
@@ -103,6 +103,8 @@ def remove_duplicate_lines(lines, angle_threshold=3,
                 break
         if not duplicate:
             unique_lines.append(line)
+            if len(unique_lines) == max_lines:
+                break
     return np.asarray(unique_lines, dtype=np.int32)
 
 
@@ -150,8 +152,8 @@ def side_support_group(lines, p1, p2, distance_threshold=3):
     return covered / length
 
 
-def find_hough_candidates(binary, lines, max_candidates=40, outside_ratio=0.0):
-    lines = remove_duplicate_lines(lines)
+def find_hough_candidates(binary, lines, max_candidates=40, outside_ratio=0.0, max_lines=28):
+    lines = remove_duplicate_lines(lines, max_lines=max_lines)
     if lines is None or len(lines) < 4:
         return []
     pairs = line_pairs(lines, binary)
@@ -239,7 +241,7 @@ def find_hough_candidates(binary, lines, max_candidates=40, outside_ratio=0.0):
     for pts in points:
         pts = np.float32(pts)
         approx = pts.reshape(4, 1, 2)
-        if cv.contourArea(approx) < 0.005 * binary.size:
+        if cv.contourArea(approx) < 0.0015 * binary.size:
             continue
         if not cv.isContourConvex(approx):
             continue
@@ -276,8 +278,8 @@ def line_intersection(l1, l2):
     return cross[:2] / cross[2]
 
 
-def find_three_side_candidates(binary, lines, max_candidates=40):
-    lines = remove_duplicate_lines(lines)
+def find_three_side_candidates(binary, lines, max_candidates=40, max_lines=28):
+    lines = remove_duplicate_lines(lines, max_lines=max_lines)
     if lines is None or len(lines) < 3:
         return []
     candidates = []
@@ -312,7 +314,7 @@ def find_three_side_candidates(binary, lines, max_candidates=40):
                 (pts[:, 1] >= h - 3).any()
             ):
                 continue
-            if cv.contourArea(approx) < 0.005 * binary.size:
+            if cv.contourArea(approx) < 0.0015 * binary.size:
                 continue
             if not cv.isContourConvex(approx):
                 continue
@@ -362,9 +364,9 @@ def letter_ink(binary):
     return ink
 
 
-def count_periods(profile):
+def count_periods(profile, minimum=8):
     position = (np.arange(profile.size) + 0.5) / profile.size
-    counts = np.arange(8, 17)
+    counts = np.arange(minimum, 17)
     scores = []
     for count in counts:
         weights = -np.cos(2 * np.pi * count * position)
@@ -381,15 +383,17 @@ def grid_core_visible(binary, corners, rows, cols):
     return bool(np.all(visible[my:-my, mx:-mx] == 255))
 
 
-def choose_grid(binary, candidates):
+def choose_grid(binary, candidates, *, partial=False):
     best = None
     for approx in candidates:
         corners = order_corners(approx)
         preview, _ = rectify(binary, corners, 320, 320, cv.INTER_NEAREST)
         ink = letter_ink(preview)
-        rows, row_score = count_periods(ink.sum(axis=1))
-        cols, col_score = count_periods(ink.sum(axis=0))
-        if min(row_score, col_score) < 0.22:
+        rows, row_score = count_periods(ink.sum(axis=1), 4 if partial else 8)
+        cols, col_score = count_periods(ink.sum(axis=0), 4 if partial else 8)
+        if partial and not (min(rows, cols) < 8 <= max(rows, cols)):
+            continue
+        if min(row_score, col_score) < (0.36 if partial else 0.22):
             continue
 
         occupied = 0
@@ -402,11 +406,11 @@ def choose_grid(binary, candidates):
 
         coverage = occupied / (rows * cols)
         score = min(row_score, col_score) * coverage
-        if coverage >= 0.82 and (best is None or score > best["score"]):
+        if coverage >= (0.80 if partial else 0.62) and (best is None or score > best["score"]):
             h, w = binary.shape
             outside = ((corners[:, 0] < 0).any() or (corners[:, 0] >= w).any()
                        or (corners[:, 1] < 0).any() or (corners[:, 1] >= h).any())
-            if outside and not grid_core_visible(binary, corners, rows, cols):
+            if outside and coverage < 0.70:
                 continue
             best = dict(corners=corners, coverage=coverage, rows=rows,
                         cols=cols, score=score, ink=ink)
@@ -478,11 +482,12 @@ def finish_grid(image, small, best, binary, cell_size=40):
     rows, cols = best["rows"], best["cols"]
     cells = make_cell_map(rows, cols, cell_size, M_inv)
     return dict(dst=dst, dst_binary=dst_binary, M=M, M_inv=M_inv, corners=corners,
-                rows=rows, cols=cols, cell_size=cell_size, cells=cells)
+                rows=rows, cols=cols, cell_size=cell_size, cells=cells,
+                coverage=best["coverage"], score=best["score"])
 
 
 # 8. T2 entry point
-def detect_grid(image, small, binary):
+def detect_grid(image, small, binary, *, thorough=True, allow_partial=True):
     _, candidates = find_candidates(binary)
     best = choose_grid(binary, candidates)
     method = "Contours"
@@ -494,21 +499,27 @@ def detect_grid(image, small, binary):
         best = choose_grid(binary, candidates)
         method = "Closing"
 
-    if best is None:
-        lines = cv.HoughLinesP(
-            binary, rho=1, theta=np.pi / 180, threshold=25,
-            minLineLength=round(0.06 * min(binary.shape)), maxLineGap=3
-        )
-        candidates = find_hough_candidates(binary, lines, outside_ratio=0.05)
-        best = choose_grid(binary, candidates)
+    if best is None and thorough:
+        complete, incomplete = [], []
+        max_lines = 28 if allow_partial else 14
+        for gap in ((3, 8) if allow_partial else (5,)):
+            lines = cv.HoughLinesP(
+                binary, rho=1, theta=np.pi / 180, threshold=25,
+                minLineLength=round(0.055 * min(binary.shape)), maxLineGap=gap
+            )
+            complete.extend(find_hough_candidates(binary, lines, outside_ratio=0.30, max_lines=max_lines))
+            incomplete.extend(find_three_side_candidates(binary, lines, max_candidates=100 if allow_partial else 25, max_lines=max_lines))
+        best = choose_grid(binary, complete)
         method = "Hough"
-
         if best is None:
-            candidates = find_three_side_candidates(binary, lines)
-            best = choose_grid(binary, candidates)
+            best = choose_grid(binary, incomplete)
             method = "Hough 3 Sides"
+        if best is None and allow_partial:
+            best = choose_grid(binary, incomplete, partial=True)
+            method = "Visible partial grid"
 
     result = finish_grid(image, small, best, binary)
     if result is not None:
         result["method"] = method
+        result["partial"] = method == "Visible partial grid"
     return result

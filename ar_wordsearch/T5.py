@@ -74,7 +74,9 @@ def create_overlay(grid, words):
     h, w = grid["dst"].shape[:2]
     canvas = np.zeros((h, w, 4), np.uint8)
     thickness = max(2, round(min(w / grid["cols"], h / grid["rows"]) * LINE_WIDTH))
-    for i, item in enumerate(words):
+    palette = {word: i for i, word in enumerate(dict.fromkeys(item["word"] for item in words))}
+    for item in words:
+        i = palette[item["word"]]
         if not item["found"]:
             continue
         path = item["path"]
@@ -321,60 +323,77 @@ def missing_print(base, ref):
     return step
 
 class LiveOcclusion:
-    names = ("C9_D95_wide", "Missing_print")
+    """Mask colored objects, thick dark objects and cells with missing print."""
 
     def __init__(self):
-        self.mode = self.names.index(LIVE_OCCLUSION)
         self.reset()
 
     def reset(self):
-        self.samples = []
-        self.filters = None
-        self.collecting = False
-        self.ms = None
-        self.anchor = None
-        self.signature = None
-
-    def calibrate(self):
-        self.reset()
-        self.collecting = True
-
-    def select(self, index):
-        self.mode = index
-        self.ms = None
+        self.reference = None
 
     def status(self):
-        if self.collecting:
-            info = f"Keep clear {len(self.samples)}/15"
-        elif self.filters is None:
-            info = "Auto reference"
-        else:
-            info = "Ready" if self.ms is None else f"{self.ms:.2f} ms"
-        return f"{self.mode+1} {self.names[self.mode]} | {info}"
+        return "Occlusion mask"
 
     def __call__(self, grid):
         h, w = grid.shape[:2]
-        start = perf_counter()
-        x = cv2.resize(grid, (256, 256), interpolation=cv2.INTER_AREA)
-        # Use the first valid rectified grid on startup and after each reset.
-        # The C key still requests the original 15-frame calibration.
-        if self.filters is None and not self.collecting:
-            base = make_t5_occlusion(x)
-            self.filters = (base, missing_print(base, x))
-        if self.collecting:
-            self.samples.append(x)
-            if len(self.samples) == 15:
-                ref = np.median(self.samples, axis=0).astype(np.uint8)
-                base = make_t5_occlusion(ref)
-                self.filters = (base, missing_print(base, ref))
-                self.samples.clear()
-                self.collecting = False
-        if self.filters is None:
-            return np.zeros((h, w), np.uint8)
-        m = self.filters[self.mode](x)
-        result = cv2.resize(m, (w, h), interpolation=cv2.INTER_NEAREST)
-        self.ms = (perf_counter() - start) * 1000
-        return result
+        # The canonical grid has 40 pixels per cell; 20 is enough for masks.
+        rows, cols = max(1, h // 40), max(1, w // 40)
+        size = (cols*20, rows*20)
+        small = cv2.resize(grid, size, interpolation=cv2.INTER_AREA)
+        y, cr, cb = cv2.split(cv2.cvtColor(small, cv2.COLOR_BGR2YCrCb))
+        background = cv2.morphologyEx(y, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8))
+        ink = cv2.divide(cv2.subtract(background, y), cv2.max(background, 12), scale=255)
+        # Skin, phones and other colored objects form contiguous regions.
+        chroma = np.column_stack((cr.ravel(), cb.ravel())).astype(np.float32)
+        paper = np.median(chroma[y.ravel() >= np.percentile(y, 50)], axis=0)
+        distance = np.linalg.norm(chroma-paper, axis=1).reshape(y.shape)
+        mask = np.uint8(distance > 17)*255
+        thick = cv2.morphologyEx(np.uint8(ink > 80)*255, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        mask |= thick
+        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+        if self.reference is not None and self.reference.shape == grid.shape:
+            ref = cv2.cvtColor(cv2.resize(self.reference, size, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+            ref_bg = cv2.morphologyEx(ref, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8))
+            ref_ink = cv2.divide(cv2.subtract(ref_bg, ref), cv2.max(ref_bg, 12), scale=255)
+            # Missing print (e.g. white paper covering the letters) is assessed per cell.
+            def density(m):
+                return (m > 35).reshape(rows, 20, cols, 20)[:, 3:17, :, 3:17].mean((1, 3))
+            missing = (density(ref_ink) > .035) & (density(ink) < .20*density(ref_ink))
+            # Ignore isolated missing letters from blur; contiguous blank cells are occlusion.
+            neighbors = cv2.filter2D(missing.astype(np.float32), -1, np.ones((3, 3), np.float32), borderType=cv2.BORDER_CONSTANT)
+            missing &= neighbors >= 2
+            mask |= np.repeat(np.repeat(missing.astype(np.uint8)*255, 20, axis=0), 20, axis=1)
+        return cv2.resize(cv2.dilate(mask, np.ones((3, 3), np.uint8)), (w, h), interpolation=cv2.INTER_NEAREST)
+
+
+def align_to_print(overlay, current, mask, rows, cols):
+    """Correct small non-planar offsets using the visible printed cell centers."""
+    h, w = overlay.shape[:2]
+    size = (cols*32, rows*32)
+    gray = cv2.cvtColor(cv2.resize(current, size, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+    background = cv2.morphologyEx(gray, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    contrast = cv2.divide(cv2.subtract(background, gray), cv2.max(background, 12), scale=255)
+    tiles = (contrast > 35).reshape(rows, 32, cols, 32).transpose(0, 2, 1, 3)
+    tiles[:, :, :2] = tiles[:, :, -2:] = False
+    tiles[:, :, :, :2] = tiles[:, :, :, -2:] = False
+    x, y = tiles.any(axis=2), tiles.any(axis=3)
+    left, right = x.argmax(axis=2), 31-x[:, :, ::-1].argmax(axis=2)
+    top, bottom = y.argmax(axis=2), 31-y[:, :, ::-1].argmax(axis=2)
+    dx = (left+right-31)/2
+    dy = (top+bottom-31)/2
+    covered = cv2.resize(mask, (cols, rows), interpolation=cv2.INTER_AREA) > 40
+    valid = (tiles.mean((2, 3)) > .015) & (right-left < 27) & (bottom-top < 27)
+    valid &= (np.abs(dx) < 10) & (np.abs(dy) < 10) & ~covered
+    weight = cv2.blur(valid.astype(np.float32), (3, 3))
+    dx = cv2.blur((dx*valid).astype(np.float32), (3, 3))/np.maximum(weight, .1)
+    dy = cv2.blur((dy*valid).astype(np.float32), (3, 3))/np.maximum(weight, .1)
+    if np.max(np.hypot(dx, dy)) < 1.4:
+        return overlay
+    xx, yy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    xx -= cv2.resize(dx, (w, h))*w/(cols*32)
+    yy -= cv2.resize(dy, (w, h))*h/(rows*32)
+    return cv2.remap(overlay, xx, yy, cv2.INTER_LINEAR)
 
 
 # 10 | Append a full-width status bar below the image
@@ -465,7 +484,7 @@ def _word_panel(width, height, entries, palette, word_font=None):
             for _, word in row
         ]
         space = width - start - pad - len(row) * (3 * gap + 1)
-        scale = min(height / 152, space / max(1, sum(lengths)))
+        scale = max(.05, min(height / 152, space / max(1, sum(lengths))))
         x, y = start, cy - box_h // 2
         for (index, word), length in zip(row, lengths):
             box_w = round(length * scale) + 2 * gap
@@ -485,10 +504,11 @@ def _word_panel(width, height, entries, palette, word_font=None):
 def draw_status_bar(frame, word_results, state, fps=None, *, extra="", word_font=None):
     width = frame.shape[1]
     h = BAR_HEIGHT
-    entries = tuple(
-        (word["word"] + ("?" if word.get("uncertain") or word.get("pending") else ""),
-         bool(word["found"])) for word in word_results
-    )
+    grouped = {}
+    for item in word_results:
+        grouped.setdefault(item["word"], []).append(item)
+    entries = tuple((word + ("?" if all(x.get("uncertain") for x in items) else ""),
+                     any(x["found"] for x in items)) for word, items in grouped.items())
     panel = _word_panel(width, h, entries, tuple(WORD_COLORS), word_font).copy()
     title = state
     if fps is not None:
@@ -578,8 +598,10 @@ class T5Renderer:
         self.M_inv = cv2.getPerspectiveTransform(src, smooth)
 
         # Re-sample the live frame if the tracker or smoothing changed the pose.
+        current = grid["dst"]
+        if mask is None and not any(word["found"] for word in words):
+            mask = np.zeros((h, w), np.uint8)
         if mask is None:
-            current = grid["dst"]
             if M_inv is not None or not np.array_equal(corners, smooth):
                 current = cv2.warpPerspective(
                     frame, self.M_inv, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP
@@ -589,6 +611,8 @@ class T5Renderer:
 
         # Hide only the covered pixels, leaving the cached layer intact.
         base = self.cache.get_overlay(grid, words)
+        if any(word["found"] for word in words):
+            base = align_to_print(base, current, self.mask, grid["rows"], grid["cols"])
         visible = apply_occlusion_mask(base, self.mask)
         output = project_overlay(frame, visible, self.M_inv)
 

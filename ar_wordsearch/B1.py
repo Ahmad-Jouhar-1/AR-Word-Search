@@ -6,6 +6,8 @@ from time import perf_counter
 import cv2 as cv
 import numpy as np
 
+from .T3 import build_cell_map, count_holes, load_words, search_words, unit_vectors
+
 
 ANGLES = (0, 90, 180, 270)
 
@@ -51,193 +53,6 @@ ARABIC_DOTS.update({letter: (2, 0, 0) for letter in "تق"})
 ARABIC_DOTS.update({letter: (3, 0, 0) for letter in "ثش"})
 ARABIC_DOTS.update({"ب": (0, 0, 1), "ي": (0, 0, 2), "ج": (0, 1, 0), "ك": (0, 1, 0)})
 
-
-def load_words(path):
-    return [
-        w.strip().upper()
-        for w in Path(path).read_text(encoding="utf-8-sig").splitlines()
-        if w.strip()
-    ]
-
-
-def build_cell_map(grid_data, image_shape):
-    rows, cols = int(grid_data["rows"]), int(grid_data["cols"])
-    height, width = image_shape[:2]
-
-    cells = grid_data["cells"]
-
-    if isinstance(cells, dict):
-        cells = cells.values()
-
-    cell_map = {}
-
-    for cell in cells:
-        r, c = int(cell["row"]), int(cell["col"])
-        x1, y1, x2, y2 = map(int, cell["bounds"])
-
-        if not (
-            0 <= r < rows
-            and 0 <= c < cols
-            and 0 <= x1 < x2 <= width
-            and 0 <= y1 < y2 <= height
-        ) or (r, c) in cell_map:
-            raise ValueError(f"Invalid T2 cell: {(r, c)}")
-
-        cell_map[r, c] = {
-            "bounds": (x1, y1, x2, y2)
-        }
-
-    if rows <= 0 or cols <= 0 or len(cell_map) != rows * cols:
-        raise ValueError("Incomplete T2 grid.")
-
-    return rows, cols, cell_map
-
-
-def count_holes(image):
-    contours, hierarchy = cv.findContours(
-        image.copy(), cv.RETR_TREE, cv.CHAIN_APPROX_SIMPLE
-    )
-
-    if hierarchy is None:
-        return 0
-
-    parents = hierarchy[0, :, 3]
-    holes = 0
-
-    for parent in parents:
-        depth = 0
-
-        while parent != -1:
-            depth += 1
-            parent = parents[parent]
-
-        holes += depth % 2
-
-    return holes
-
-
-def unit_vectors(images):
-    """Center and L2-normalize flattened images for normalized correlation."""
-
-    a = np.asarray(images, dtype=np.float32).reshape(len(images), -1)
-
-    a -= a.mean(axis=1, keepdims=True)
-
-    norm = np.linalg.norm(a, axis=1, keepdims=True)
-
-    return np.divide(
-        a, norm,
-        out=np.zeros_like(a),
-        where=norm != 0
-    )
-
-
-def search_words(candidates, words, rows, cols,
-                 max_mismatches=2, max_score_gap=0.07):
-
-    # Preselect valid alternatives once rather than in every search path.
-    allowed = {}
-
-    for pos, entries in candidates.items():
-        allowed[pos] = {}
-
-        for rank, entry in enumerate(entries, 1):
-            gap = entries[0]["score"] - entry["score"]
-
-            if gap <= max_score_gap and (rank == 1 or max_mismatches > 0):
-                allowed[pos][entry["letter"]] = {
-                    "letter": entry["letter"],
-                    "predicted": entries[0]["letter"],
-                    "rank": rank,
-                    "score": entry["score"],
-                    "score_gap": gap,
-                    "mismatch": int(rank > 1)
-                }
-
-    results = {}
-
-    for word in words:
-        matches = []
-
-        if word:
-            for (r, c), options in allowed.items():
-
-                if word[0] not in options:
-                    continue
-
-                for direction, (dr, dc) in DIRECTIONS.items():
-
-                    end = (
-                        r + (len(word)-1)*dr,
-                        c + (len(word)-1)*dc
-                    )
-
-                    if not (0 <= end[0] < rows and 0 <= end[1] < cols):
-                        continue
-
-                    path, corrections = [], []
-
-                    for k, letter in enumerate(word):
-                        pos = (r + k*dr, c + k*dc)
-
-                        entry = allowed.get(pos, {}).get(letter)
-
-                        if entry is None:
-                            break
-
-                        if entry["mismatch"]:
-                            corrections.append({
-                                "position": pos,
-                                **entry
-                            })
-
-                            if len(corrections) > max_mismatches:
-                                break
-
-                        path.append(pos)
-
-                    if len(path) == len(word):
-                        matches.append({
-                            "word": word,
-                            "start": path[0],
-                            "end": path[-1],
-                            "direction": direction,
-                            "path": path,
-                            "mismatches": len(corrections),
-                            "corrections": corrections,
-                            "match_type": "Tolerant" if corrections else "Exact",
-                            "display_status": "Found with Doubt" if corrections else "Found"
-                        })
-
-        matches.sort(
-            key=lambda m: (
-                m["mismatches"],
-                sum(c["score_gap"] for c in m["corrections"])
-            )
-        )
-
-        unique = {}
-
-        for m in matches:
-            path = tuple(m["path"])
-            unique.setdefault(min(path, path[::-1]), m)
-
-        matches = list(unique.values())
-
-        display = (
-            "Not Found" if not matches
-            else "Found" if matches[0]["mismatches"] == 0
-            else "Found with Doubt"
-        )
-
-        results[word] = {
-            "status": "Found" if matches else "Not Found",
-            "count": len(matches),
-            "matches": matches,
-            "display_status": display
-        }
-
-    return results
 
 
 def b1_normalize(mask):
@@ -361,6 +176,11 @@ def load_b1_resources(
                 holes.append(template_holes[letter][name])
         groups.append((group, start, len(images)))
 
+    full_images, full_ranges = [], []
+    for letter in ARABIC_ALPHABET:
+        start = len(full_images)
+        full_images.extend(b1_normalize(im) for im in glyphs[letter].values())
+        full_ranges.append((start, len(full_images)))
     words = load_words(words_path)
     if any(not set(word) <= set(ARABIC_ALPHABET) for word in words):
         raise ValueError("Arabic words must use the 28 isolated letters.")
@@ -373,6 +193,8 @@ def load_b1_resources(
         "words": words,
         "glyphs": glyphs,
         "matrix": unit_vectors(images),
+        "full_matrix": unit_vectors(full_images),
+        "full_ranges": full_ranges,
         "holes": np.array(holes),
         "groups": groups,
         "names": names,
@@ -381,7 +203,7 @@ def load_b1_resources(
     }
 
 
-def b1_prepare_letters(image, cell_map):
+def b1_prepare_letters(image, cell_map, margin=3):
     gray = cv.cvtColor(image, cv.COLOR_BGR2GRAY)
     x1, y1, x2, y2 = next(iter(cell_map.values()))["bounds"]
     size = max(3, round(0.375 * min(x2 - x1, y2 - y1)) | 1)
@@ -390,7 +212,9 @@ def b1_prepare_letters(image, cell_map):
     letters = {}
     for pos, cell in cell_map.items():
         x1, y1, x2, y2 = cell["bounds"]
-        tile = gray[y1:y2, x1:x2]
+        # Isolated marks can extend just outside the nominal lattice cell.
+        tile = gray[max(0, y1-margin):min(gray.shape[0], y2+margin),
+                    max(0, x1-margin):min(gray.shape[1], x2+margin)]
         threshold, otsu_mask = cv.threshold(
             tile, 0, 255, cv.THRESH_BINARY_INV + cv.THRESH_OTSU
         )
@@ -406,12 +230,12 @@ def b1_prepare_letters(image, cell_map):
     return letters
 
 
-def recognize_b1(letters, resources, angle):
+def recognize_b1(letters, resources, angle, *, both=False):
     candidates = {pos: [] for pos in letters}
     valid = [(pos, glyph) for pos, glyph in letters.items() if glyph is not None]
     if not valid:
-        return candidates
-    bodies, signatures = [], []
+        return (candidates, candidates) if both else candidates
+    bodies, signatures, full = [], [], []
     rotation = {
         90: cv.ROTATE_90_CLOCKWISE,
         180: cv.ROTATE_180,
@@ -423,6 +247,10 @@ def recognize_b1(letters, resources, angle):
             marks = [cv.rotate(mark, rotation) for mark in marks]
         signatures.append(b1_dot_signature(body, marks))
         bodies.append(b1_normalize(body))
+        glyph = body.copy()
+        for mark in marks:
+            glyph |= mark
+        full.append(b1_normalize(glyph))
     body_scores = cv.gemm(
         unit_vectors(bodies), resources["matrix"], 1, None, 0, flags=cv.GEMM_2_T
     )
@@ -440,20 +268,23 @@ def recognize_b1(letters, resources, angle):
     dot_errors = np.abs(np.array(signatures)[:, None, :] - resources["dot_signatures"]).sum(
         axis=2
     )
-    scores = family_scores - 0.14 * dot_errors
-    best = np.argsort(-scores, axis=1, kind="stable")[:, :3]
-    for i, (pos, _) in enumerate(valid):
-        candidates[pos] = [
-            {
-                "letter": ARABIC_ALPHABET[j],
-                "font": resources["names"][best_templates[i, j]],
-                "score": float(scores[i, j]),
-                "body_score": float(family_scores[i, j]),
-                "dot_signature": signatures[i],
-            }
-            for j in best[i]
-        ]
-    return candidates
+    full_scores = cv.gemm(unit_vectors(full), resources["full_matrix"], 1, None, 0, flags=cv.GEMM_2_T)
+    full_scores = np.column_stack([full_scores[:, a:b].max(axis=1) for a, b in resources["full_ranges"]])
+    scores = .72*family_scores + .28*full_scores - 0.12*dot_errors
+    def ranked(values):
+        output = {pos: [] for pos in letters}
+        best = np.argsort(-values, axis=1, kind="stable")[:, :3]
+        for i, (pos, _) in enumerate(valid):
+            output[pos] = [
+                {"letter": ARABIC_ALPHABET[j],
+                 "font": resources["names"][best_templates[i, j]],
+                 "score": float(values[i, j]),
+                 "body_score": float(family_scores[i, j]),
+                 "dot_signature": signatures[i]}
+                for j in best[i] if values[i, j] >= .30
+            ]
+        return output
+    return (ranked(scores), ranked(family_scores - .14*dot_errors)) if both else ranked(scores)
 
 
 def run_b1(image, grid_data, resources, *, angle=None, max_score_gap=0.15):
@@ -469,19 +300,27 @@ def run_b1(image, grid_data, resources, *, angle=None, max_score_gap=0.15):
     prepared = perf_counter()
     best_key = None
     diagnostics = []
-    for a in ANGLES if angle is None else (angle,):
-        candidates = recognize_b1(letters, resources, a)
-        exact = search_words(candidates, resources["words"], rows, cols, 0, 0)
-        found = sum(result["count"] > 0 for result in exact.values())
-        scores = [entries[0]["score"] for entries in candidates.values() if entries]
-        mean = float(np.mean(scores)) if scores else 0.0
-        diagnostics.append({"angle": a, "found_count": found, "mean_score": mean})
-        if best_key is None or (found, mean) > best_key:
-            best_key, best_angle, best_candidates = (found, mean), a, candidates
+    best_letters = letters
+    for margin in (3, 0):
+        if margin == 0:
+            if best_key[1] == len(resources["words"]):
+                break
+            letters = b1_prepare_letters(image, cell_map, margin=0)
+        for a in ANGLES if angle is None else (angle,):
+            for candidates in recognize_b1(letters, resources, a, both=True):
+                results = search_words(candidates, resources["words"], rows, cols, 2, max_score_gap)
+                exact = sum(any(m["mismatches"] == 0 for m in r["matches"]) for r in results.values())
+                found = sum(bool(r["matches"]) for r in results.values())
+                scores = [entries[0]["score"] for entries in candidates.values() if entries]
+                mean = float(np.mean(scores)) if scores else 0.0
+                diagnostics.append({"angle": a, "found_count": found, "exact_count": exact, "mean_score": mean})
+                key = (exact+found, found, mean)
+                if best_key is None or key > best_key:
+                    best_key, best_angle, best_candidates, best_results = key, a, candidates, results
+                    best_letters = letters
     recognized = perf_counter()
-    results = search_words(
-        best_candidates, resources["words"], rows, cols, 2, max_score_gap
-    )
+    results = best_results
+    letters = best_letters
     grid = [["?"] * cols for _ in range(rows)]
     scores = [[None] * cols for _ in range(rows)]
     for (r, c), entries in best_candidates.items():
@@ -504,7 +343,7 @@ def run_b1(image, grid_data, resources, *, angle=None, max_score_gap=0.15):
             "recognition_method": "Body template matching + dot count and position",
             "template_size": [32, 32],
             "hole_weight": 0.10,
-            "dot_weight": 0.14,
+            "dot_weight": 0.12,
             "top_k": 3,
             "max_mismatches": 2,
             "max_score_gap": max_score_gap,

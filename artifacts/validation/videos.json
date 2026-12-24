@@ -1,0 +1,603 @@
+[
+  {
+    "source": "Uneven_Lighting.mp4",
+    "frames": 477,
+    "median_fps": 20.655353034502163,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 469
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 469
+    },
+    "languages": {
+      "en": 469
+    },
+    "p95_ms": 74.93603999610059,
+    "median_tracking_error_px": 0.07055887579917908,
+    "full_detections": 11,
+    "recognitions": 34,
+    "paper_changes": 0,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V01_Baseline.mp4",
+    "frames": 477,
+    "median_fps": 19.961952523909527,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 469
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 469
+    },
+    "languages": {
+      "en": 469
+    },
+    "p95_ms": 70.76511998311616,
+    "median_tracking_error_px": 0.05999642610549927,
+    "full_detections": 11,
+    "recognitions": 13,
+    "paper_changes": 0,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V02_Distance.mp4",
+    "frames": 477,
+    "median_fps": 23.013476697454063,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 469
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 469
+    },
+    "languages": {
+      "en": 469
+    },
+    "p95_ms": 70.26857999735512,
+    "median_tracking_error_px": 0.0891486331820488,
+    "full_detections": 11,
+    "recognitions": 17,
+    "paper_changes": 0,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V03_Perspective.mp4",
+    "frames": 528,
+    "median_fps": 21.40465936447631,
+    "states": {
+      "LOCK": 4,
+      "READ": 12,
+      "TRACK": 510,
+      "LOST": 1,
+      "SEARCH": 1
+    },
+    "found_counts": {
+      "0": 20,
+      "8": 508
+    },
+    "languages": {
+      "en": 508
+    },
+    "p95_ms": 74.64214500650995,
+    "median_tracking_error_px": 0.09558672457933426,
+    "full_detections": 13,
+    "recognitions": 23,
+    "paper_changes": 1,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V04_Rotation.mp4",
+    "frames": 496,
+    "median_fps": 20.254661868088125,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 488
+    },
+    "found_counts": {
+      "0": 8,
+      "7": 15,
+      "8": 473
+    },
+    "languages": {
+      "en": 488
+    },
+    "p95_ms": 83.51925000170013,
+    "median_tracking_error_px": 0.11766447499394417,
+    "full_detections": 12,
+    "recognitions": 29,
+    "paper_changes": 0,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V05_Translation.mp4",
+    "frames": 482,
+    "median_fps": 20.357290804935335,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 474
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 474
+    },
+    "languages": {
+      "en": 474
+    },
+    "p95_ms": 75.24748999712756,
+    "median_tracking_error_px": 0.15028886497020721,
+    "full_detections": 11,
+    "recognitions": 12,
+    "paper_changes": 0,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V06_Partial_Grid.mp4",
+    "frames": 522,
+    "median_fps": 20.757805187578796,
+    "states": {
+      "LOCK": 4,
+      "READ": 13,
+      "TRACK": 459,
+      "LOST": 1,
+      "SEARCH": 45
+    },
+    "found_counts": {
+      "0": 65,
+      "8": 413,
+      "7": 44
+    },
+    "languages": {
+      "en": 457
+    },
+    "p95_ms": 71.27222002018243,
+    "median_tracking_error_px": 0.10963744670152664,
+    "full_detections": 21,
+    "recognitions": 16,
+    "paper_changes": 1,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V07_Low_Light.mp4",
+    "frames": 250,
+    "median_fps": 22.493923825439875,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 242
+    },
+    "found_counts": {
+      "0": 8,
+      "5": 15,
+      "6": 171,
+      "7": 45,
+      "8": 11
+    },
+    "languages": {
+      "en": 242
+    },
+    "p95_ms": 74.91577000910179,
+    "median_tracking_error_px": 0.18551583588123322,
+    "full_detections": 6,
+    "recognitions": 11,
+    "paper_changes": 0,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V08_Strong_Light.mp4",
+    "frames": 475,
+    "median_fps": 20.86863610825893,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 467
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 467
+    },
+    "languages": {
+      "en": 467
+    },
+    "p95_ms": 73.27020998927757,
+    "median_tracking_error_px": 0.07273747026920319,
+    "full_detections": 11,
+    "recognitions": 21,
+    "paper_changes": 0,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V09_Moving_Shadow.mp4",
+    "frames": 500,
+    "median_fps": 21.279448095499884,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 492
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 492
+    },
+    "languages": {
+      "en": 492
+    },
+    "p95_ms": 77.34205000306247,
+    "median_tracking_error_px": 0.06905385851860046,
+    "full_detections": 12,
+    "recognitions": 30,
+    "paper_changes": 0,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V10_Light_Transition.mp4",
+    "frames": 490,
+    "median_fps": 22.615889471570576,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 482
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 482
+    },
+    "languages": {
+      "en": 482
+    },
+    "p95_ms": 75.1445099915145,
+    "median_tracking_error_px": 0.0772455558180809,
+    "full_detections": 11,
+    "recognitions": 28,
+    "paper_changes": 0,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 15.894915529960393,
+    "parallel_p95_ms": 98.9324749971274
+  },
+  {
+    "source": "V11_Slow_Motion.mp4",
+    "frames": 491,
+    "median_fps": 26.591713493236494,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 483
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 483
+    },
+    "languages": {
+      "en": 483
+    },
+    "p95_ms": 56.50520000199322,
+    "median_tracking_error_px": 0.06633825600147247,
+    "full_detections": 11,
+    "recognitions": 12,
+    "paper_changes": 0,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 17.82753640604833,
+    "parallel_p95_ms": 81.86145000217948
+  },
+  {
+    "source": "V12_Fast_Motion.mp4",
+    "frames": 518,
+    "median_fps": 24.382364229397105,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 510
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 510
+    },
+    "languages": {
+      "en": 510
+    },
+    "p95_ms": 58.00707999587756,
+    "median_tracking_error_px": 0.1577160879969597,
+    "full_detections": 12,
+    "recognitions": 10,
+    "paper_changes": 0,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 14.400403212013188,
+    "parallel_p95_ms": 83.68358000298028
+  },
+  {
+    "source": "V13_Camera_Shake.mp4",
+    "frames": 484,
+    "median_fps": 26.119003394942517,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 476
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 476
+    },
+    "languages": {
+      "en": 476
+    },
+    "p95_ms": 62.18244000338017,
+    "median_tracking_error_px": 0.09613097831606865,
+    "full_detections": 11,
+    "recognitions": 19,
+    "paper_changes": 0,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 14.661681697326859,
+    "parallel_p95_ms": 106.82882000692187
+  },
+  {
+    "source": "V15_Focus_Change.mp4",
+    "frames": 493,
+    "median_fps": 26.09426292687941,
+    "states": {
+      "SEARCH": 100,
+      "LOCK": 4,
+      "READ": 12,
+      "TRACK": 376,
+      "LOST": 1
+    },
+    "found_counts": {
+      "0": 119,
+      "6": 15,
+      "7": 51,
+      "8": 308
+    },
+    "languages": {
+      "en": 374
+    },
+    "p95_ms": 89.30471999337895,
+    "median_tracking_error_px": 0.13232235610485077,
+    "full_detections": 30,
+    "recognitions": 24,
+    "paper_changes": 1,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 14.39493067947901,
+    "parallel_p95_ms": 137.97874000156295
+  },
+  {
+    "source": "V16_Recovery.mp4",
+    "frames": 341,
+    "median_fps": 25.648522888826534,
+    "states": {
+      "LOCK": 4,
+      "READ": 12,
+      "TRACK": 214,
+      "LOST": 1,
+      "SEARCH": 110
+    },
+    "found_counts": {
+      "0": 127,
+      "8": 214
+    },
+    "languages": {
+      "en": 214
+    },
+    "p95_ms": 66.04509998578578,
+    "median_tracking_error_px": 0.07284198328852654,
+    "full_detections": 28,
+    "recognitions": 17,
+    "paper_changes": 0,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 14.233011483071914,
+    "parallel_p95_ms": 123.2531999994535
+  },
+  {
+    "source": "V17_Occlusion.mp4",
+    "frames": 513,
+    "median_fps": 27.333980222834874,
+    "states": {
+      "LOCK": 4,
+      "READ": 12,
+      "TRACK": 491,
+      "LOST": 1,
+      "SEARCH": 5
+    },
+    "found_counts": {
+      "0": 22,
+      "8": 491
+    },
+    "languages": {
+      "en": 491
+    },
+    "p95_ms": 61.615699995309114,
+    "median_tracking_error_px": 0.06963887810707092,
+    "full_detections": 13,
+    "recognitions": 30,
+    "paper_changes": 0,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 15.02248114282575,
+    "parallel_p95_ms": 155.84260000614444
+  },
+  {
+    "source": "V18_Complex_Background.mp4",
+    "frames": 242,
+    "median_fps": 27.08977279888421,
+    "states": {
+      "SEARCH": 25,
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 209
+    },
+    "found_counts": {
+      "0": 33,
+      "8": 209
+    },
+    "languages": {
+      "en": 209
+    },
+    "p95_ms": 68.38023001619148,
+    "median_tracking_error_px": 0.10150669515132904,
+    "full_detections": 10,
+    "recognitions": 14,
+    "paper_changes": 0,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 14.32259496727367,
+    "parallel_p95_ms": 118.39306997862877
+  },
+  {
+    "source": "V19_False_Detection.mp4",
+    "frames": 244,
+    "median_fps": 72.44460704592105,
+    "states": {
+      "SEARCH": 244
+    },
+    "found_counts": {
+      "0": 244
+    },
+    "languages": {},
+    "p95_ms": 43.71712499996647,
+    "median_tracking_error_px": null,
+    "full_detections": 49,
+    "recognitions": 0,
+    "paper_changes": 0,
+    "benchmark_workers": 3
+  },
+  {
+    "source": "V20_Multiple_Grids.mp4",
+    "frames": 253,
+    "median_fps": 22.82000494384959,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 245
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 245
+    },
+    "languages": {
+      "en": 245
+    },
+    "p95_ms": 74.43173999781717,
+    "median_tracking_error_px": 0.11314082145690918,
+    "full_detections": 6,
+    "recognitions": 16,
+    "paper_changes": 0,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 14.907328588171875,
+    "parallel_p95_ms": 131.57445999095214
+  },
+  {
+    "source": "V21_Grid_Switching.mp4",
+    "frames": 472,
+    "median_fps": 25.81844468659715,
+    "states": {
+      "LOCK": 4,
+      "READ": 12,
+      "TRACK": 455,
+      "LOST": 1
+    },
+    "found_counts": {
+      "0": 19,
+      "8": 165,
+      "4": 45,
+      "6": 120,
+      "7": 123
+    },
+    "languages": {
+      "en": 165,
+      "ar": 288
+    },
+    "p95_ms": 77.72069498460041,
+    "median_tracking_error_px": 0.07318542897701263,
+    "full_detections": 11,
+    "recognitions": 34,
+    "paper_changes": 1,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 12.059133164310087,
+    "parallel_p95_ms": 227.3321449945797
+  },
+  {
+    "source": "V22_Bent_Paper.mp4",
+    "frames": 500,
+    "median_fps": 26.596841104348744,
+    "states": {
+      "LOCK": 10,
+      "READ": 30,
+      "TRACK": 390,
+      "LOST": 3,
+      "SEARCH": 67
+    },
+    "found_counts": {
+      "0": 116,
+      "8": 377,
+      "3": 7
+    },
+    "languages": {
+      "en": 384
+    },
+    "p95_ms": 70.6294899981003,
+    "median_tracking_error_px": 0.09449531883001328,
+    "full_detections": 26,
+    "recognitions": 38,
+    "paper_changes": 3,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 16.192509510122697,
+    "parallel_p95_ms": 184.13477499270778
+  },
+  {
+    "source": "V23_Arabic.mp4",
+    "frames": 444,
+    "median_fps": 24.14097362665776,
+    "states": {
+      "LOCK": 2,
+      "READ": 6,
+      "TRACK": 436
+    },
+    "found_counts": {
+      "0": 8,
+      "8": 436
+    },
+    "languages": {
+      "ar": 436
+    },
+    "p95_ms": 56.618165007967015,
+    "median_tracking_error_px": 0.1342869997024536,
+    "full_detections": 10,
+    "recognitions": 6,
+    "paper_changes": 0,
+    "benchmark_workers": 1,
+    "parallel_median_fps": 11.557907717719095,
+    "parallel_p95_ms": 138.4490400087086
+  },
+  {
+    "source": "V24_Language_Switching.mp4",
+    "frames": 282,
+    "median_fps": 20.270920860074607,
+    "states": {
+      "LOCK": 4,
+      "READ": 12,
+      "TRACK": 257,
+      "LOST": 2,
+      "SEARCH": 7
+    },
+    "found_counts": {
+      "0": 27,
+      "8": 240,
+      "6": 15
+    },
+    "languages": {
+      "en": 153,
+      "ar": 102
+    },
+    "p95_ms": 104.36747501225908,
+    "median_tracking_error_px": 0.10405243933200836,
+    "full_detections": 9,
+    "recognitions": 17,
+    "paper_changes": 0,
+    "benchmark_workers": 3
+  }
+]

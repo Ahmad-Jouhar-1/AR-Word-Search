@@ -33,7 +33,7 @@ def load_templates(folder=DEFAULT_TEMPLATES):
         (folder / "templates_index.json").read_text(encoding="utf-8")
     ):
         letter, name = item["letter"], item["name"]
-        image = cv.imread(str(folder / item["path"]), cv.IMREAD_GRAYSCALE)
+        image = cv.imdecode(np.fromfile(folder / item["path"], dtype=np.uint8), cv.IMREAD_GRAYSCALE)
 
         if (image is None or image.shape != (32, 32)
                 or not np.all((image == 0) | (image == 255))
@@ -94,7 +94,7 @@ def build_cell_map(grid_data, image_shape):
 
 
 def prepare_letters(image, cell_map, input_mode="bgr", *,
-                    background_kernel=15, allow_border=True):
+                    background_kernel=15, allow_border=True, bank=None):
     """Extract normalized glyphs; binary mode expects white ink on black."""
 
     if not isinstance(background_kernel, (int, np.integer)) or background_kernel < 0:
@@ -272,9 +272,9 @@ def recognize_grid(letters, bank, angle, top_k=3, hole_weight=0.10):
     # Prepare input vectors
     vectors = unit_vectors(rotated)
 
-    # NCC using NumPy
+    # Batched normalized cross-correlation
     similarity = np.clip(
-        np.dot(vectors, matrix.T),
+        cv.gemm(vectors, matrix, 1, None, 0, flags=cv.GEMM_2_T),
         -1.0,
         1.0
     )
@@ -304,7 +304,7 @@ def recognize_grid(letters, bank, angle, top_k=3, hole_weight=0.10):
                 "font": names[j][1],
                 "score": float(scores[i, j])
             }
-            for j in best[:top_k]
+            for j in best[:top_k] if scores[i, j] >= 0.30
         ]
 
     return candidates
@@ -401,6 +401,8 @@ def search_words(candidates, words, rows, cols,
             unique.setdefault(min(path, path[::-1]), m)
 
         matches = list(unique.values())
+        if any(m["mismatches"] == 0 for m in matches):
+            matches = [m for m in matches if m["mismatches"] == 0]
 
         display = (
             "Not Found" if not matches
@@ -422,7 +424,7 @@ def run_t3(warped_image, grid_data, words, templates, template_holes, *,
            angle=None, hole_weight=0.10, top_k=3,
            max_mismatches=2, max_score_gap=0.07,
            source=None, input_mode="bgr",
-           background_kernel=15, allow_border=True):
+           background_kernel=15, allow_border=True, bank=None):
 
     """Return T3 results in T2 cell coordinates; does not write files."""
 
@@ -456,7 +458,8 @@ def run_t3(warped_image, grid_data, words, templates, template_holes, *,
         background_kernel=background_kernel, allow_border=allow_border
     )
 
-    bank = prepare_template_bank(templates, template_holes)
+    if bank is None:
+        bank = prepare_template_bank(templates, template_holes)
 
     prepared = perf_counter()
 
@@ -610,7 +613,7 @@ def format_word_results(word_results):
             output.append({
                 "word": word,
                 "found": True,
-                "uncertain": match["mismatches"] > 0,
+                "uncertain": match["display_status"] == "Found with Doubt",
                 "start": tuple(match["start"]),
                 "direction": DIRECTIONS[match["direction"]],
                 "path": [
