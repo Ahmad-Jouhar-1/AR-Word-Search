@@ -1,0 +1,836 @@
+[
+    {
+        "letter": "ا",
+        "name": "atlas_0",
+        "path": "ا/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ا",
+        "name": "atlas_1",
+        "path": "ا/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ا",
+        "name": "atlas_4",
+        "path": "ا/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ا",
+        "name": "atlas_5",
+        "path": "ا/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ا",
+        "name": "atlas_6",
+        "path": "ا/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ب",
+        "name": "atlas_0",
+        "path": "ب/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ب",
+        "name": "atlas_1",
+        "path": "ب/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ب",
+        "name": "atlas_4",
+        "path": "ب/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ب",
+        "name": "atlas_5",
+        "path": "ب/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ب",
+        "name": "atlas_6",
+        "path": "ب/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ت",
+        "name": "atlas_0",
+        "path": "ت/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ت",
+        "name": "atlas_1",
+        "path": "ت/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ت",
+        "name": "atlas_4",
+        "path": "ت/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ت",
+        "name": "atlas_5",
+        "path": "ت/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ت",
+        "name": "atlas_6",
+        "path": "ت/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ث",
+        "name": "atlas_0",
+        "path": "ث/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ث",
+        "name": "atlas_1",
+        "path": "ث/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ث",
+        "name": "atlas_4",
+        "path": "ث/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ث",
+        "name": "atlas_5",
+        "path": "ث/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ث",
+        "name": "atlas_6",
+        "path": "ث/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ج",
+        "name": "atlas_0",
+        "path": "ج/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ج",
+        "name": "atlas_1",
+        "path": "ج/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ج",
+        "name": "atlas_4",
+        "path": "ج/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ج",
+        "name": "atlas_5",
+        "path": "ج/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ج",
+        "name": "atlas_6",
+        "path": "ج/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ح",
+        "name": "atlas_0",
+        "path": "ح/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ح",
+        "name": "atlas_1",
+        "path": "ح/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ح",
+        "name": "atlas_4",
+        "path": "ح/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ح",
+        "name": "atlas_5",
+        "path": "ح/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ح",
+        "name": "atlas_6",
+        "path": "ح/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "خ",
+        "name": "atlas_0",
+        "path": "خ/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "خ",
+        "name": "atlas_1",
+        "path": "خ/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "خ",
+        "name": "atlas_4",
+        "path": "خ/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "خ",
+        "name": "atlas_5",
+        "path": "خ/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "خ",
+        "name": "atlas_6",
+        "path": "خ/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "د",
+        "name": "atlas_0",
+        "path": "د/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "د",
+        "name": "atlas_1",
+        "path": "د/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "د",
+        "name": "atlas_4",
+        "path": "د/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "د",
+        "name": "atlas_6",
+        "path": "د/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ذ",
+        "name": "atlas_0",
+        "path": "ذ/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ذ",
+        "name": "atlas_1",
+        "path": "ذ/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ذ",
+        "name": "atlas_4",
+        "path": "ذ/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ذ",
+        "name": "atlas_5",
+        "path": "ذ/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ذ",
+        "name": "atlas_6",
+        "path": "ذ/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ر",
+        "name": "atlas_0",
+        "path": "ر/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ر",
+        "name": "atlas_1",
+        "path": "ر/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ر",
+        "name": "atlas_4",
+        "path": "ر/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ر",
+        "name": "atlas_5",
+        "path": "ر/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ر",
+        "name": "atlas_6",
+        "path": "ر/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ز",
+        "name": "atlas_0",
+        "path": "ز/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ز",
+        "name": "atlas_1",
+        "path": "ز/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ز",
+        "name": "atlas_4",
+        "path": "ز/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ز",
+        "name": "atlas_5",
+        "path": "ز/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ز",
+        "name": "atlas_6",
+        "path": "ز/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "س",
+        "name": "atlas_0",
+        "path": "س/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "س",
+        "name": "atlas_1",
+        "path": "س/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "س",
+        "name": "atlas_4",
+        "path": "س/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "س",
+        "name": "atlas_5",
+        "path": "س/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "س",
+        "name": "atlas_6",
+        "path": "س/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ش",
+        "name": "atlas_0",
+        "path": "ش/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ش",
+        "name": "atlas_1",
+        "path": "ش/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ش",
+        "name": "atlas_4",
+        "path": "ش/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ش",
+        "name": "atlas_5",
+        "path": "ش/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ش",
+        "name": "atlas_6",
+        "path": "ش/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ص",
+        "name": "atlas_0",
+        "path": "ص/atlas_0.png",
+        "holes": 1
+    },
+    {
+        "letter": "ص",
+        "name": "atlas_1",
+        "path": "ص/atlas_1.png",
+        "holes": 1
+    },
+    {
+        "letter": "ص",
+        "name": "atlas_4",
+        "path": "ص/atlas_4.png",
+        "holes": 1
+    },
+    {
+        "letter": "ص",
+        "name": "atlas_5",
+        "path": "ص/atlas_5.png",
+        "holes": 1
+    },
+    {
+        "letter": "ص",
+        "name": "atlas_6",
+        "path": "ص/atlas_6.png",
+        "holes": 1
+    },
+    {
+        "letter": "ض",
+        "name": "atlas_0",
+        "path": "ض/atlas_0.png",
+        "holes": 1
+    },
+    {
+        "letter": "ض",
+        "name": "atlas_1",
+        "path": "ض/atlas_1.png",
+        "holes": 1
+    },
+    {
+        "letter": "ض",
+        "name": "atlas_4",
+        "path": "ض/atlas_4.png",
+        "holes": 1
+    },
+    {
+        "letter": "ض",
+        "name": "atlas_5",
+        "path": "ض/atlas_5.png",
+        "holes": 1
+    },
+    {
+        "letter": "ض",
+        "name": "atlas_6",
+        "path": "ض/atlas_6.png",
+        "holes": 1
+    },
+    {
+        "letter": "ط",
+        "name": "atlas_0",
+        "path": "ط/atlas_0.png",
+        "holes": 1
+    },
+    {
+        "letter": "ط",
+        "name": "atlas_1",
+        "path": "ط/atlas_1.png",
+        "holes": 1
+    },
+    {
+        "letter": "ط",
+        "name": "atlas_4",
+        "path": "ط/atlas_4.png",
+        "holes": 1
+    },
+    {
+        "letter": "ط",
+        "name": "atlas_5",
+        "path": "ط/atlas_5.png",
+        "holes": 1
+    },
+    {
+        "letter": "ط",
+        "name": "atlas_6",
+        "path": "ط/atlas_6.png",
+        "holes": 2
+    },
+    {
+        "letter": "ظ",
+        "name": "atlas_0",
+        "path": "ظ/atlas_0.png",
+        "holes": 1
+    },
+    {
+        "letter": "ظ",
+        "name": "atlas_1",
+        "path": "ظ/atlas_1.png",
+        "holes": 1
+    },
+    {
+        "letter": "ظ",
+        "name": "atlas_4",
+        "path": "ظ/atlas_4.png",
+        "holes": 1
+    },
+    {
+        "letter": "ظ",
+        "name": "atlas_5",
+        "path": "ظ/atlas_5.png",
+        "holes": 1
+    },
+    {
+        "letter": "ظ",
+        "name": "atlas_6",
+        "path": "ظ/atlas_6.png",
+        "holes": 2
+    },
+    {
+        "letter": "ع",
+        "name": "atlas_0",
+        "path": "ع/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ع",
+        "name": "atlas_1",
+        "path": "ع/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ع",
+        "name": "atlas_4",
+        "path": "ع/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ع",
+        "name": "atlas_5",
+        "path": "ع/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ع",
+        "name": "atlas_6",
+        "path": "ع/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "غ",
+        "name": "atlas_0",
+        "path": "غ/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "غ",
+        "name": "atlas_1",
+        "path": "غ/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "غ",
+        "name": "atlas_4",
+        "path": "غ/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "غ",
+        "name": "atlas_5",
+        "path": "غ/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "غ",
+        "name": "atlas_6",
+        "path": "غ/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ف",
+        "name": "atlas_0",
+        "path": "ف/atlas_0.png",
+        "holes": 1
+    },
+    {
+        "letter": "ف",
+        "name": "atlas_1",
+        "path": "ف/atlas_1.png",
+        "holes": 1
+    },
+    {
+        "letter": "ف",
+        "name": "atlas_4",
+        "path": "ف/atlas_4.png",
+        "holes": 1
+    },
+    {
+        "letter": "ف",
+        "name": "atlas_5",
+        "path": "ف/atlas_5.png",
+        "holes": 1
+    },
+    {
+        "letter": "ف",
+        "name": "atlas_6",
+        "path": "ف/atlas_6.png",
+        "holes": 1
+    },
+    {
+        "letter": "ق",
+        "name": "atlas_0",
+        "path": "ق/atlas_0.png",
+        "holes": 1
+    },
+    {
+        "letter": "ق",
+        "name": "atlas_1",
+        "path": "ق/atlas_1.png",
+        "holes": 1
+    },
+    {
+        "letter": "ق",
+        "name": "atlas_4",
+        "path": "ق/atlas_4.png",
+        "holes": 1
+    },
+    {
+        "letter": "ق",
+        "name": "atlas_5",
+        "path": "ق/atlas_5.png",
+        "holes": 1
+    },
+    {
+        "letter": "ق",
+        "name": "atlas_6",
+        "path": "ق/atlas_6.png",
+        "holes": 1
+    },
+    {
+        "letter": "ك",
+        "name": "atlas_0",
+        "path": "ك/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ك",
+        "name": "atlas_1",
+        "path": "ك/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ك",
+        "name": "atlas_4",
+        "path": "ك/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ك",
+        "name": "atlas_5",
+        "path": "ك/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ك",
+        "name": "atlas_6",
+        "path": "ك/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ل",
+        "name": "atlas_0",
+        "path": "ل/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ل",
+        "name": "atlas_1",
+        "path": "ل/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ل",
+        "name": "atlas_4",
+        "path": "ل/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ل",
+        "name": "atlas_5",
+        "path": "ل/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ل",
+        "name": "atlas_6",
+        "path": "ل/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "م",
+        "name": "atlas_0",
+        "path": "م/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "م",
+        "name": "atlas_1",
+        "path": "م/atlas_1.png",
+        "holes": 1
+    },
+    {
+        "letter": "م",
+        "name": "atlas_4",
+        "path": "م/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "م",
+        "name": "atlas_5",
+        "path": "م/atlas_5.png",
+        "holes": 1
+    },
+    {
+        "letter": "م",
+        "name": "atlas_6",
+        "path": "م/atlas_6.png",
+        "holes": 1
+    },
+    {
+        "letter": "ن",
+        "name": "atlas_0",
+        "path": "ن/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ن",
+        "name": "atlas_1",
+        "path": "ن/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ن",
+        "name": "atlas_4",
+        "path": "ن/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ن",
+        "name": "atlas_5",
+        "path": "ن/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ن",
+        "name": "atlas_6",
+        "path": "ن/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "ه",
+        "name": "atlas_0",
+        "path": "ه/atlas_0.png",
+        "holes": 1
+    },
+    {
+        "letter": "ه",
+        "name": "atlas_1",
+        "path": "ه/atlas_1.png",
+        "holes": 1
+    },
+    {
+        "letter": "ه",
+        "name": "atlas_4",
+        "path": "ه/atlas_4.png",
+        "holes": 2
+    },
+    {
+        "letter": "ه",
+        "name": "atlas_5",
+        "path": "ه/atlas_5.png",
+        "holes": 1
+    },
+    {
+        "letter": "ه",
+        "name": "atlas_6",
+        "path": "ه/atlas_6.png",
+        "holes": 0
+    },
+    {
+        "letter": "و",
+        "name": "atlas_0",
+        "path": "و/atlas_0.png",
+        "holes": 1
+    },
+    {
+        "letter": "و",
+        "name": "atlas_1",
+        "path": "و/atlas_1.png",
+        "holes": 1
+    },
+    {
+        "letter": "و",
+        "name": "atlas_4",
+        "path": "و/atlas_4.png",
+        "holes": 1
+    },
+    {
+        "letter": "و",
+        "name": "atlas_5",
+        "path": "و/atlas_5.png",
+        "holes": 1
+    },
+    {
+        "letter": "و",
+        "name": "atlas_6",
+        "path": "و/atlas_6.png",
+        "holes": 1
+    },
+    {
+        "letter": "ي",
+        "name": "atlas_0",
+        "path": "ي/atlas_0.png",
+        "holes": 0
+    },
+    {
+        "letter": "ي",
+        "name": "atlas_1",
+        "path": "ي/atlas_1.png",
+        "holes": 0
+    },
+    {
+        "letter": "ي",
+        "name": "atlas_4",
+        "path": "ي/atlas_4.png",
+        "holes": 0
+    },
+    {
+        "letter": "ي",
+        "name": "atlas_5",
+        "path": "ي/atlas_5.png",
+        "holes": 0
+    },
+    {
+        "letter": "ي",
+        "name": "atlas_6",
+        "path": "ي/atlas_6.png",
+        "holes": 0
+    }
+]

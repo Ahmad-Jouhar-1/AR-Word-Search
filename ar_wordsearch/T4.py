@@ -349,19 +349,21 @@ vote_history = deque(maxlen=VOTING_FRAMES)
 ROWS = COLS = None
 T3_RESOURCES = None
 
-# Read a tracked grid using T3.
-def get_t3_candidate(warped_frame, *, include_word_results=False):
-    """Run the original T3 recognition on the currently tracked rectified grid."""
+def get_t3_candidate(warped_frame, *, include_word_results=False, recognize=None):
+    """Read the tracked grid using T3 or the supplied recognizer."""
     cell_map = make_cell_map(ROWS, COLS, CELL_SIZE, np.eye(3, dtype=np.float32))
     grid_data = {"rows": ROWS, "cols": COLS, "cells": cell_map}
-    result = run_t3(
-        warped_image=warped_frame,
-        grid_data=grid_data,
-        words=T3_RESOURCES["words"],
-        templates=T3_RESOURCES["templates"],
-        template_holes=T3_RESOURCES["template_holes"],
-        input_mode="bgr"
-    )
+    if recognize is None:
+        result = run_t3(
+            warped_image=warped_frame,
+            grid_data=grid_data,
+            words=T3_RESOURCES["words"],
+            templates=T3_RESOURCES["templates"],
+            template_holes=T3_RESOURCES["template_holes"],
+            input_mode="bgr"
+        )
+    else:
+        result = recognize(warped_frame, grid_data, T3_RESOURCES)
     if include_word_results:
         return result["character_grid"], result["word_results"]
     return result["character_grid"]
@@ -475,7 +477,7 @@ def draw_t4_overlay(frame, state, info, current_matrix):
     return output
 
 
-def run_t4(video, *, t3_resources, view, mirror, debug):
+def run_t4(video, *, t3_resources, view, mirror, debug, recognize=None):
     """Run the notebook state machine with the open T1 source and the T5 display."""
     global ROWS, COLS, T3_RESOURCES
     T3_RESOURCES = t3_resources
@@ -684,7 +686,8 @@ def run_t4(video, *, t3_resources, view, mirror, debug):
 
                                 t3_start = perf_counter()
                                 candidate, last_word_results = get_t3_candidate(
-                                    tracked["warped"], include_word_results=True
+                                    tracked["warped"], include_word_results=True,
+                                    recognize=recognize
                                 )
                                 t3_ms = (perf_counter() - t3_start) * 1000
 

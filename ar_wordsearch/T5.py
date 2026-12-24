@@ -401,7 +401,7 @@ def _text(panel, text, x, cy, scale, color=_WHITE):
 
 
 @lru_cache(maxsize=8)
-def _word_panel(width, height, entries, palette):
+def _word_panel(width, height, entries, palette, word_font=None):
     # Cache only the words. FPS and state are drawn on a fresh copy.
     panel = np.full((height, width, 3), _NAVY, np.uint8)
     pad = max(4, round(width * 0.015))
@@ -420,7 +420,11 @@ def _word_panel(width, height, entries, palette):
         _text(panel, title, pad, cy, label_scale)
 
         # Fit the text and padding to the available row, keeping the bar full width.
-        lengths = [cv2.getTextSize(word, _FONT, 1, 1)[0][0] for _, word in row]
+        lengths = [
+            cv2.getTextSize(word, _FONT, 1, 1)[0][0] if word_font is None
+            else word_font.width(word)
+            for _, word in row
+        ]
         space = width - start - pad - len(row) * (3 * gap + 1)
         scale = min(height / 152, space / max(1, sum(lengths)))
         x, y = start, cy - box_h // 2
@@ -431,19 +435,22 @@ def _word_panel(width, height, entries, palette):
             else:
                 _rounded_box(panel, x, y, box_w, box_h, _CORAL, 5)
                 _rounded_box(panel, x + 2, y + 2, box_w - 4, box_h - 4, _GRAY, 4)
-            _text(panel, word, x + gap, cy, scale)
+            if word_font is None:
+                _text(panel, word, x + gap, cy, scale)
+            else:
+                word_font.draw(panel, word, x + gap, cy, scale)
             x += box_w + gap
     return panel
 
 
-def draw_status_bar(frame, word_results, state, fps=None, *, extra=""):
+def draw_status_bar(frame, word_results, state, fps=None, *, extra="", word_font=None):
     width = frame.shape[1]
     h = BAR_HEIGHT
     entries = tuple(
         (word["word"] + ("?" if word.get("uncertain") or word.get("pending") else ""),
          bool(word["found"])) for word in word_results
     )
-    panel = _word_panel(width, h, entries, tuple(WORD_COLORS)).copy()
+    panel = _word_panel(width, h, entries, tuple(WORD_COLORS), word_font).copy()
     title = state
     if fps is not None:
         title += f"   |   FPS {fps:.1f}"
@@ -460,10 +467,11 @@ def draw_status_bar(frame, word_results, state, fps=None, *, extra=""):
 class T5Renderer:
     """Create one renderer per stream. Call reset() when the paper changes."""
 
-    def __init__(self, mask_fn=video_mask):
+    def __init__(self, mask_fn=video_mask, *, word_font=None):
         self.cache = OverlayCache()
         self.smoother = PoseSmoother()
         self.mask_fn = mask_fn
+        self.word_font = word_font
         self.reset()
 
     def reset(self):
@@ -560,7 +568,9 @@ class T5Renderer:
                 f"Mask {covered:.1f}%   Draws {self.cache.redraw_count}   "
                 f"{grid.get('method', '')}   {timings}"
             )
-        return draw_status_bar(output, words, label, fps, extra=extra) if show_bar else output
+        return draw_status_bar(
+            output, words, label, fps, extra=extra, word_font=self.word_font
+        ) if show_bar else output
 
 
 def reprojection_error(grid_shape, M_inv, reference):
