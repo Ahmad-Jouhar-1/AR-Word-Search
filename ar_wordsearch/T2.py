@@ -383,6 +383,55 @@ def grid_core_visible(binary, corners, rows, cols):
     return bool(np.all(visible[my:-my, mx:-mx] == 255))
 
 
+def _has_inner_border(preview, rows, cols):
+    # A single long line well inside the crop can separate a title or a
+    # word list from the grid. Repeated rulings can be ordinary cell lines.
+    for axis, count in ((1, rows), (0, cols)):
+        profile = cv.reduce(preview, axis, cv.REDUCE_AVG).ravel()
+        margin = round(0.6 * profile.size / count)
+        lines = profile[margin:-margin] > 0.75 * 255
+        runs = np.count_nonzero(lines[1:] & ~lines[:-1]) + int(lines[0])
+        if 0 < runs <= 2:
+            return True
+    return False
+
+
+def _checked_dimensions(preview, rows, cols):
+    # A title or a bent sheet can give a strong but misleading projection peak.
+    # Check letter bodies in the original preview, before clipping the margins.
+    h, w = preview.shape
+    _, _, stats, centers = cv.connectedComponentsWithStats(preview)
+    widths, heights, areas = stats[1:, 2:].T
+    cw, ch = w / cols, h / rows
+    bodies = ((widths < 0.95 * cw) & (heights < 0.95 * ch) &
+              (areas > 0.025 * cw * ch) &
+              ((widths > 0.25 * cw) | (heights > 0.25 * ch)))
+    x, y = ((centers[1:][bodies] + 0.5) / [cw, ch]).T
+
+    def check_axis(positions, bands, count, n_bands):
+        # A nearly empty band often lies between a heading and the actual grid.
+        bands = bands.astype(int)
+        sizes = np.bincount(bands, minlength=n_bands)
+        if sizes.min() < 0.5 * count:
+            return None
+        # Correct a shifted peak only if most perpendicular bands agree and
+        # their letters span the candidate at roughly one cell per step.
+        n = int(np.bincount(sizes).argmax())
+        if n == count or np.count_nonzero(sizes == n) < 0.6 * n_bands:
+            return count
+        if not 4 <= n <= 16 or (n < 8) != (count < 8):
+            return None
+        lines = positions[np.lexsort((positions, bands))]
+        starts = (sizes.cumsum() - sizes)[sizes == n]
+        points = lines[starts[:, None] + np.arange(n)] * (n / count)
+        gaps = np.diff(points, axis=1)
+        regular = ((points[:, 0] < 0.95) & (points[:, -1] > n - 0.95) &
+                   ((gaps > 0.5) & (gaps < 1.5)).all(axis=1))
+        return n if regular.mean() >= 0.6 else None
+
+    return check_axis(y, x, rows, cols), check_axis(x, y, cols, rows)
+
+
 def choose_grid(binary, candidates, *, partial=False):
     best = None
     for approx in candidates:
@@ -396,15 +445,23 @@ def choose_grid(binary, candidates, *, partial=False):
         if min(row_score, col_score) < (0.36 if partial else 0.22):
             continue
 
-        occupied = 0
-        for r in range(rows):
-            for c in range(cols):
-                y1, y2 = (round((r + t) * 320 / rows) for t in (0.18, 0.82))
-                x1, x2 = (round((c + t) * 320 / cols) for t in (0.18, 0.82))
-                density = ink[y1:y2, x1:x2].mean()
-                occupied += int(0.025 < density < 0.88)
+        if _has_inner_border(preview, rows, cols):
+            continue
+        # Strong projections tolerate localized occlusion. Cross-check weaker
+        # peaks and partial crops before constructing the cell map.
+        if partial or min(row_score, col_score) < 0.5:
+            rows, cols = _checked_dimensions(preview, rows, cols)
+            if rows is None or cols is None:
+                continue
 
-        coverage = occupied / (rows * cols)
+        # Sum the same central rectangles for all cells in one pass.
+        offsets = np.array([[0.18], [0.82]])
+        y1, y2 = np.rint((np.arange(rows) + offsets) * 320 / rows).astype(int)
+        x1, x2 = np.rint((np.arange(cols) + offsets) * 320 / cols).astype(int)
+        sums = cv.integral(ink.astype(np.uint8))
+        bands = sums[y2] - sums[y1]
+        density = (bands[:, x2] - bands[:, x1]) / np.outer(y2 - y1, x2 - x1)
+        coverage = float(np.mean((density > 0.025) & (density < 0.88)))
         score = min(row_score, col_score) * coverage
         if coverage >= (0.80 if partial else 0.62) and (best is None or score > best["score"]):
             h, w = binary.shape
