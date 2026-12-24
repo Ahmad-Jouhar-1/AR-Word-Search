@@ -152,6 +152,11 @@ def motion_quality(frame, previous):
 
 
 def preprocess(frame, motion_blur=False):
+    """Extract ink with one fixed threshold profile for still and moving frames.
+
+    motion_blur is accepted for existing callers. Motion quality remains
+    available separately for tracking and recognition decisions.
+    """
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY) if frame.ndim == 3 else frame
     denoised = cv2.bilateralFilter(gray, 3, 15, 2)
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (31, 31))
@@ -162,18 +167,20 @@ def preprocess(frame, motion_blur=False):
     normalized = cv2.subtract(
         255, cv2.divide(contrast, cv2.max(background, 12), scale=255)
     )
-    block_size, c = (31, 6) if motion_blur else (15, 18)
+    # A wider neighborhood and a low offset retain weak, blurred strokes.
+    # Keep the profile fixed so motion classification cannot flash the mask.
+    block_size, c = 27, 8
     binary = cv2.adaptiveThreshold(
         normalized, 255, cv2.ADAPTIVE_THRESH_MEAN_C,
         cv2.THRESH_BINARY_INV, block_size, c
     )
     # Require actual intensity contrast instead of discarding dark regions.
     # The absolute margin rejects small fluctuations amplified by normalization.
-    min_contrast = 2 if motion_blur else 3
+    min_contrast = 3
     binary = cv2.bitwise_and(binary, cv2.compare(contrast, min_contrast, cv2.CMP_GE))
     # In very dark regions, also require stronger relative contrast to avoid
     # turning dim background texture and sensor noise into foreground ink.
-    dark_contrast_limit = 215 if motion_blur else 190
+    dark_contrast_limit = 190
     reliable = cv2.bitwise_or(
         cv2.compare(background, 45, cv2.CMP_GE),
         cv2.compare(normalized, dark_contrast_limit, cv2.CMP_LE)
