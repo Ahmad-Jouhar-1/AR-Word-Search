@@ -1,14 +1,21 @@
 """Start the desktop solver and load recognition resources once."""
 from pathlib import Path
+from time import perf_counter
 
 import cv2
 
-from .B1 import DEFAULT_ARABIC_TEMPLATES, load_b1_resources, process_pipeline, run_b1
-from .T1 import TESTS_CAMERA, save_snapshot
-from .T3 import DEFAULT_TEMPLATES, format_word_results, load_templates, load_words
+from .B1 import (
+    DEFAULT_ARABIC_TEMPLATES, DEFAULT_ARABIC_WORDS,
+    load_b1_resources, run_b1,
+)
+from .T1 import TESTS_CAMERA, fit_preview, motion_quality, preprocess, save_snapshot
+from .T2 import detect_grid
+from .T3 import DEFAULT_TEMPLATES, format_word_results, load_templates, load_words, run_t3
 from .T4 import T4VideoSource, run_t4
-from .T5 import DEBUG, MIRROR, LiveOcclusion, T5Renderer, fit_preview_size, window_is_open
-from .arabic_font import ArabicWordFont
+from .T5 import (
+    DEBUG, MIRROR, ArabicWordFont, LiveOcclusion, T5Renderer,
+    fit_preview_size, window_is_open,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -16,7 +23,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 def load_resources(language, words_path=None):
     if language == "ar":
         if words_path is None:
-            words_path = PROJECT_ROOT / "Examples" / "Arabic" / "ar_words.txt"
+            words_path = PROJECT_ROOT / DEFAULT_ARABIC_WORDS
         return load_b1_resources(words_path, PROJECT_ROOT / DEFAULT_ARABIC_TEMPLATES)
     if language != "en":
         raise ValueError(f"Unsupported puzzle language: {language}")
@@ -25,6 +32,92 @@ def load_resources(language, words_path=None):
         "templates": templates,
         "template_holes": template_holes,
         "words": load_words(PROJECT_ROOT / "words.txt" if words_path is None else words_path),
+    }
+
+
+def process_pipeline(frame, previous_motion_gray=None, *,
+                     t3_resources=None):
+
+    pipeline_start = perf_counter()
+
+    # ==========================================
+    # T1 — Preprocessing
+    # ==========================================
+
+    t1_start = perf_counter()
+
+    small = fit_preview(frame, 1280, 1280)
+
+    motion_gray, motion, sharpness, motion_blur = motion_quality(
+        small, previous_motion_gray
+    )
+
+    gray, normalized, binary = preprocess(
+        small, motion_blur
+    )
+
+    t1_ms = (perf_counter() - t1_start) * 1000
+
+    # ==========================================
+    # T2 — Grid Detection
+    # ==========================================
+
+    t2_start = perf_counter()
+
+    grid = detect_grid(frame, small, binary)
+
+    t2_ms = (perf_counter() - t2_start) * 1000
+
+    # ==========================================
+    # T3 / B1 — Letter Recognition and Word Search
+    # ==========================================
+
+    recognition = None
+    t3_ms = 0.0
+
+    if grid is not None and t3_resources is not None:
+
+        t3_start = perf_counter()
+
+        if t3_resources.get("language") == "ar":
+            recognition = run_b1(grid["dst"], grid, t3_resources)
+        else:
+            recognition = run_t3(
+                warped_image=grid["dst"],
+                grid_data=grid,
+                words=t3_resources["words"],
+                templates=t3_resources["templates"],
+                template_holes=t3_resources["template_holes"],
+                input_mode="bgr"
+            )
+
+        t3_ms = (perf_counter() - t3_start) * 1000
+
+    total_ms = (perf_counter() - pipeline_start) * 1000
+
+    return {
+        "t1": {
+            "image": frame,
+            "small": small,
+            "gray": gray,
+            "normalized": normalized,
+            "binary": binary,
+            "motion_gray": motion_gray,
+            "motion": motion,
+            "sharpness": sharpness,
+            "motion_blur": motion_blur
+        },
+
+        "t2": grid,
+
+        "t3": recognition,
+
+        "timings_ms": {
+            "T1": t1_ms,
+            "T2": t2_ms,
+            "T3": t3_ms,
+            "Total": total_ms
+        }
     }
 
 

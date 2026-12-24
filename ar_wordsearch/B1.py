@@ -1,16 +1,24 @@
-"""B1 and the image pipeline from Notebooks/build_b1.ipynb."""
+"""Arabic letter recognition and word search."""
 import json
 from pathlib import Path
 from time import perf_counter
 
-import cv2
+import cv2 as cv
 import numpy as np
 
-from .T1 import fit_preview, motion_quality, preprocess
-from .T2 import detect_grid
-from .T3 import ANGLES, build_cell_map, count_holes, load_words, run_t3, search_words, unit_vectors
 
-cv = cv2
+ANGLES = (0, 90, 180, 270)
+
+DIRECTIONS = dict(
+    UP=(-1, 0),
+    DOWN=(1, 0),
+    LEFT=(0, -1),
+    RIGHT=(0, 1),
+    UP_LEFT=(-1, -1),
+    UP_RIGHT=(-1, 1),
+    DOWN_LEFT=(1, -1),
+    DOWN_RIGHT=(1, 1)
+)
 
 
 ARABIC_ALPHABET = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي"
@@ -35,12 +43,201 @@ ARABIC_GROUPS = (
     "ي",
 )
 DEFAULT_ARABIC_TEMPLATES = Path("artifacts/b1/templates_final")
+DEFAULT_ARABIC_WORDS = Path("Examples/Arabic/words.txt")
 # Dot counts in (above, inside, below) order. Kaf has a small interior mark.
 ARABIC_DOTS = dict.fromkeys(ARABIC_ALPHABET, (0, 0, 0))
 ARABIC_DOTS.update({letter: (1, 0, 0) for letter in "خذزضظغفن"})
 ARABIC_DOTS.update({letter: (2, 0, 0) for letter in "تق"})
 ARABIC_DOTS.update({letter: (3, 0, 0) for letter in "ثش"})
 ARABIC_DOTS.update({"ب": (0, 0, 1), "ي": (0, 0, 2), "ج": (0, 1, 0), "ك": (0, 1, 0)})
+
+
+def load_words(path):
+    return [
+        w.strip().upper()
+        for w in Path(path).read_text(encoding="utf-8-sig").splitlines()
+        if w.strip()
+    ]
+
+
+def build_cell_map(grid_data, image_shape):
+    rows, cols = int(grid_data["rows"]), int(grid_data["cols"])
+    height, width = image_shape[:2]
+
+    cells = grid_data["cells"]
+
+    if isinstance(cells, dict):
+        cells = cells.values()
+
+    cell_map = {}
+
+    for cell in cells:
+        r, c = int(cell["row"]), int(cell["col"])
+        x1, y1, x2, y2 = map(int, cell["bounds"])
+
+        if not (
+            0 <= r < rows
+            and 0 <= c < cols
+            and 0 <= x1 < x2 <= width
+            and 0 <= y1 < y2 <= height
+        ) or (r, c) in cell_map:
+            raise ValueError(f"Invalid T2 cell: {(r, c)}")
+
+        cell_map[r, c] = {
+            "bounds": (x1, y1, x2, y2)
+        }
+
+    if rows <= 0 or cols <= 0 or len(cell_map) != rows * cols:
+        raise ValueError("Incomplete T2 grid.")
+
+    return rows, cols, cell_map
+
+
+def count_holes(image):
+    contours, hierarchy = cv.findContours(
+        image.copy(), cv.RETR_TREE, cv.CHAIN_APPROX_SIMPLE
+    )
+
+    if hierarchy is None:
+        return 0
+
+    parents = hierarchy[0, :, 3]
+    holes = 0
+
+    for parent in parents:
+        depth = 0
+
+        while parent != -1:
+            depth += 1
+            parent = parents[parent]
+
+        holes += depth % 2
+
+    return holes
+
+
+def unit_vectors(images):
+    """Center and L2-normalize flattened images for normalized correlation."""
+
+    a = np.asarray(images, dtype=np.float32).reshape(len(images), -1)
+
+    a -= a.mean(axis=1, keepdims=True)
+
+    norm = np.linalg.norm(a, axis=1, keepdims=True)
+
+    return np.divide(
+        a, norm,
+        out=np.zeros_like(a),
+        where=norm != 0
+    )
+
+
+def search_words(candidates, words, rows, cols,
+                 max_mismatches=2, max_score_gap=0.07):
+
+    # Preselect valid alternatives once rather than in every search path.
+    allowed = {}
+
+    for pos, entries in candidates.items():
+        allowed[pos] = {}
+
+        for rank, entry in enumerate(entries, 1):
+            gap = entries[0]["score"] - entry["score"]
+
+            if gap <= max_score_gap and (rank == 1 or max_mismatches > 0):
+                allowed[pos][entry["letter"]] = {
+                    "letter": entry["letter"],
+                    "predicted": entries[0]["letter"],
+                    "rank": rank,
+                    "score": entry["score"],
+                    "score_gap": gap,
+                    "mismatch": int(rank > 1)
+                }
+
+    results = {}
+
+    for word in words:
+        matches = []
+
+        if word:
+            for (r, c), options in allowed.items():
+
+                if word[0] not in options:
+                    continue
+
+                for direction, (dr, dc) in DIRECTIONS.items():
+
+                    end = (
+                        r + (len(word)-1)*dr,
+                        c + (len(word)-1)*dc
+                    )
+
+                    if not (0 <= end[0] < rows and 0 <= end[1] < cols):
+                        continue
+
+                    path, corrections = [], []
+
+                    for k, letter in enumerate(word):
+                        pos = (r + k*dr, c + k*dc)
+
+                        entry = allowed.get(pos, {}).get(letter)
+
+                        if entry is None:
+                            break
+
+                        if entry["mismatch"]:
+                            corrections.append({
+                                "position": pos,
+                                **entry
+                            })
+
+                            if len(corrections) > max_mismatches:
+                                break
+
+                        path.append(pos)
+
+                    if len(path) == len(word):
+                        matches.append({
+                            "word": word,
+                            "start": path[0],
+                            "end": path[-1],
+                            "direction": direction,
+                            "path": path,
+                            "mismatches": len(corrections),
+                            "corrections": corrections,
+                            "match_type": "Tolerant" if corrections else "Exact",
+                            "display_status": "Found with Doubt" if corrections else "Found"
+                        })
+
+        matches.sort(
+            key=lambda m: (
+                m["mismatches"],
+                sum(c["score_gap"] for c in m["corrections"])
+            )
+        )
+
+        unique = {}
+
+        for m in matches:
+            path = tuple(m["path"])
+            unique.setdefault(min(path, path[::-1]), m)
+
+        matches = list(unique.values())
+
+        display = (
+            "Not Found" if not matches
+            else "Found" if matches[0]["mismatches"] == 0
+            else "Found with Doubt"
+        )
+
+        results[word] = {
+            "status": "Found" if matches else "Not Found",
+            "count": len(matches),
+            "matches": matches,
+            "display_status": display
+        }
+
+    return results
 
 
 def b1_normalize(mask):
@@ -150,7 +347,7 @@ def load_b1_templates(folder=DEFAULT_ARABIC_TEMPLATES):
 
 
 def load_b1_resources(
-    words_path=Path("Examples/Arabic/ar_words.txt"), folder=DEFAULT_ARABIC_TEMPLATES
+    words_path=DEFAULT_ARABIC_WORDS, folder=DEFAULT_ARABIC_TEMPLATES
 ):
     glyphs, templates, template_holes = load_b1_templates(folder)
     images, groups, names, holes = [], [], [], []
@@ -327,100 +524,4 @@ def run_b1(image, grid_data, resources, *, angle=None, max_score_gap=0.15):
             "tolerant_search": (finished - recognized) * 1000,
             "total": (finished - start) * 1000,
         },
-    }
-
-
-def process_pipeline(frame, previous_motion_gray=None, *,
-                     t3_resources=None):
-
-    pipeline_start = perf_counter()
-
-    # ==========================================
-    # T1 — Preprocessing
-    # ==========================================
-
-    t1_start = perf_counter()
-
-    small = fit_preview(frame, 1280, 1280)
-
-    motion_gray, motion, sharpness, motion_blur = motion_quality(
-        small, previous_motion_gray
-    )
-
-    gray, normalized, binary = preprocess(
-        small, motion_blur
-    )
-
-    t1_ms = (perf_counter() - t1_start) * 1000
-
-    # ==========================================
-    # T2 — Grid Detection
-    # ==========================================
-
-    t2_start = perf_counter()
-
-    grid = detect_grid(frame, small, binary)
-
-    t2_ms = (perf_counter() - t2_start) * 1000
-
-    # ==========================================
-    # T3 — Letter Recognition and Word Search
-    # ==========================================
-
-    recognition = None
-    t3_ms = 0.0
-
-    if grid is not None and t3_resources is not None:
-
-        t3_start = perf_counter()
-
-        if t3_resources.get("language") == "ar":
-            recognition = run_b1(grid["dst"], grid, t3_resources)
-        else:
-            recognition = run_t3(
-                warped_image=grid["dst"],
-                grid_data=grid,
-                words=t3_resources["words"],
-                templates=t3_resources["templates"],
-                template_holes=t3_resources["template_holes"],
-                input_mode="bgr"
-            )
-
-        t3_ms = (perf_counter() - t3_start) * 1000
-
-    # ==========================================
-    # T4 — Tracking and Robustness
-    # To be integrated
-    # ==========================================
-
-    # ==========================================
-    # T5 — AR Projection
-    # To be integrated
-    # ==========================================
-
-    total_ms = (perf_counter() - pipeline_start) * 1000
-
-    return {
-        "t1": {
-            "image": frame,
-            "small": small,
-            "gray": gray,
-            "normalized": normalized,
-            "binary": binary,
-            "motion_gray": motion_gray,
-            "motion": motion,
-            "sharpness": sharpness,
-            "motion_blur": motion_blur
-        },
-
-        "t2": grid,
-
-        "t3": recognition,
-
-        "timings_ms": {
-            "T1": t1_ms,
-            "T2": t2_ms,
-            "T3": t3_ms,
-            "Total": total_ms
-        }
     }

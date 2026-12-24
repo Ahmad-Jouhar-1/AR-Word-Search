@@ -20,21 +20,21 @@ python -m venv .venv
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
-& $py -m ar_wordsearch --lang ar --source Examples/Arabic/ar_example.png
-& $py -m ar_wordsearch --lang ar --source Tests/Videos/AR_Labtop_Camera_30_Frame.mp4
+& $py -m ar_wordsearch --lang ar --source Examples/Arabic/example.png
+& $py -m ar_wordsearch --lang ar --source Tests/Videos/Arabic/AR_Labtop_Camera_30_Frame.mp4
 & $py -m ar_wordsearch --lang ar --source 0
-& $py -m ar_wordsearch --lang en --source Examples/example_1.png
-& $py -m ar_wordsearch --lang en --source Tests/Videos/EN_Labtop_Camera_30_Frame.mp4
+& $py -m ar_wordsearch --lang en --source Examples/English/example_1.png
+& $py -m ar_wordsearch --lang en --source Tests/Videos/English/EN_Labtop_Camera_30_Frame.mp4
 & $py -m ar_wordsearch --lang en --source 0
 ```
 
-اللغة الافتراضية `en`. يستخدم التطبيق `words.txt` مع الإنجليزية و`Examples/Arabic/ar_words.txt` مع العربية. لاستخدام قائمة مختلفة، أضف `--words "path/to/words.txt"` بترميز UTF-8 وكلمة واحدة في كل سطر. تُكتب الكلمات العربية بالترتيب المعتاد للحروف ومن دون تشكيل، ويدعم B1 الحروف العربية الأساسية الثمانية والعشرين.
+اللغة الافتراضية `en`. يستخدم التطبيق `words.txt` مع الإنجليزية و`Examples/Arabic/words.txt` مع العربية. لاستخدام قائمة مختلفة، أضف `--words "path/to/words.txt"` بترميز UTF-8 وكلمة واحدة في كل سطر. تُكتب الكلمات العربية بالترتيب المعتاد للحروف ومن دون تشكيل، ويدعم B1 الحروف العربية الأساسية الثمانية والعشرين.
 
 تتطلب نافذة التطبيق إصدار OpenCV المكتبي. يستخدم شريط الكلمات العربية خطاً مثبتاً مثل Arial. مجلدا `Tests/Images` و`Tests/Videos` محليان، ويمكن تمرير مسار وسيط آخر إذا لم تكن ملفات الاختبار موجودة.
 
 يبدّل `N/P` بين الملفات إذا كان المصدر مجلداً. استخدم `B` لعرض القناع الثنائي، و`D` لبيانات التصحيح، و`M` لعكس الصورة، و`R` لإعادة الضبط، و`S` لحفظ لقطة، و`Q` أو `Esc` للإغلاق. في الفيديو والكاميرا، يوقف مفتاح المسافة العرض مؤقتاً. يخفي الخيار `--no-debug` بيانات التصحيح، ويشغّل الخيار `--mirror` عكس الصورة من البداية عند الحاجة.
 
-يتضمن [تقرير دمج B1 وتشغيل المشروع](output/pdf/B1_Integration_Report.pdf) تفاصيل الربط ونتائج التحقق وحدود الاختبار.
+يتضمن [تقرير دمج B1 وتشغيل المشروع](B1_Integration_Report.pdf) تفاصيل الربط الأولي ونتائج التحقق وحدود الاختبار.
 
 ## مراحل التنفيذ والتحقق
 
@@ -50,8 +50,8 @@ $py = ".\.venv\Scripts\python.exe"
 
 | الإدخال | حجم الشبكة | الحالة | صورة الحل |
 | --- | --- | --- | --- |
-| [example_1.png](Examples/example_1.png) | 10×10 | صورة مباشرة | [example_1_solution.png](Examples/example_1_solution.png) |
-| [example_2.jpg](Examples/example_2.jpg) | 12×12 | ورقة مائلة على خلفية خشبية | [example_2_solution.jpg](Examples/example_2_solution.jpg) |
+| [example_1.png](Examples/English/example_1.png) | 10×10 | صورة مباشرة | [example_1_solution.png](Examples/English/example_1_solution.png) |
+| [example_2.jpg](Examples/English/example_2.jpg) | 12×12 | ورقة مائلة على خلفية خشبية | [example_2_solution.jpg](Examples/English/example_2_solution.jpg) |
 
 تُستخدم الصورتان الأصليتان وقائمة [words.txt](words.txt) كمدخلات، وصورتا الحل للمقارنة. النتيجة المرجعية لكل صورة هي 8/9، والكلمة الغائبة هي `ROBOT`. الجدول التالي يسجّل بداية ونهاية كل كلمة بصيغة (صف، عمود)، بترقيم يبدأ من 1 بعد تصحيح اتجاه الشبكة.
 
