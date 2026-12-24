@@ -156,13 +156,29 @@ def preprocess(frame, motion_blur=False):
     denoised = cv2.bilateralFilter(gray, 3, 15, 2)
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (31, 31))
     background = cv2.morphologyEx(denoised, cv2.MORPH_CLOSE, kernel)
-    normalized = cv2.divide(denoised, cv2.max(background, 60), scale=255)
-    block_size, c = (31, 6) if motion_blur else (15, 12)
+    # Normalize the ink contrast against the local paper brightness. A small
+    # denominator floor limits noise amplification even in deep shadow.
+    contrast = cv2.subtract(background, denoised)
+    normalized = cv2.subtract(
+        255, cv2.divide(contrast, cv2.max(background, 12), scale=255)
+    )
+    block_size, c = (31, 6) if motion_blur else (15, 18)
     binary = cv2.adaptiveThreshold(
         normalized, 255, cv2.ADAPTIVE_THRESH_MEAN_C,
         cv2.THRESH_BINARY_INV, block_size, c
     )
-    binary = cv2.bitwise_and(binary, cv2.compare(background, 45, cv2.CMP_GE))
+    # Require actual intensity contrast instead of discarding dark regions.
+    # The absolute margin rejects small fluctuations amplified by normalization.
+    min_contrast = 2 if motion_blur else 3
+    binary = cv2.bitwise_and(binary, cv2.compare(contrast, min_contrast, cv2.CMP_GE))
+    # In very dark regions, also require stronger relative contrast to avoid
+    # turning dim background texture and sensor noise into foreground ink.
+    dark_contrast_limit = 215 if motion_blur else 190
+    reliable = cv2.bitwise_or(
+        cv2.compare(background, 45, cv2.CMP_GE),
+        cv2.compare(normalized, dark_contrast_limit, cv2.CMP_LE)
+    )
+    binary = cv2.bitwise_and(binary, reliable)
     return gray, normalized, binary
 
 
