@@ -103,6 +103,7 @@ REFRESH_MIN_POINT_COVERAGE = 0.50
 LOCK_STABLE_FRAMES = 3
 VOTING_FRAMES = 5
 MIN_LAPLACIAN_VARIANCE = 45.0
+REREAD_SHARPNESS_RATIO = 1.5  # Relative to the last completed vote on this grid.
 
 # Paper replacement check
 PAPER_CHANGE_THRESHOLD = 0.22
@@ -529,6 +530,10 @@ def run_t4(video, *, t3_resources, view, mirror, debug, recognize=None):
     stable_matrix = None
     exact_word_results = None
     stable_word_results = None
+    vote_scores = []
+    voted_sharpness = None
+    sharper_streak = 0
+    saved_votes = None
 
     window = "AR Word Search"
     paused = False
@@ -669,6 +674,13 @@ def run_t4(video, *, t3_resources, view, mirror, debug, recognize=None):
                             paper_change_count = 0
                             state = "READ"
 
+                        # A new lock or a different sheet has no focus reference yet.
+                        if state == "LOCK" or info.get("paper_changed"):
+                            vote_scores.clear()
+                            voted_sharpness = None
+                            sharper_streak = 0
+                            saved_votes = None
+
                         # LOCK
                         if state == "LOCK":
 
@@ -678,6 +690,24 @@ def run_t4(video, *, t3_resources, view, mirror, debug, recognize=None):
 
                             if lock_count >= LOCK_STABLE_FRAMES:
                                 state = "READ"
+
+                        # Reuse READ only after a sustained improvement in focus.
+                        if voted_sharpness is not None:
+                            improved = (
+                                stable and sharp and not prepared.motion_blur
+                                and paper_change_count == 0
+                                and tracked["bad_quality_streak"] == 0
+                                and tracked["blur_score"] >= voted_sharpness * REREAD_SHARPNESS_RATIO
+                            )
+                            if state == "TRACK":
+                                sharper_streak = sharper_streak + 1 if improved else 0
+                            elif saved_votes is not None and not improved:
+                                # Discard an interrupted reread without mixing voting batches.
+                                vote_history.clear()
+                                vote_history.extend(saved_votes)
+                                saved_votes = None
+                                vote_scores.clear()
+                                state = "TRACK"
 
                         # READ
                         if state == "READ":
@@ -692,9 +722,13 @@ def run_t4(video, *, t3_resources, view, mirror, debug, recognize=None):
                                 t3_ms = (perf_counter() - t3_start) * 1000
 
                                 add_vote(candidate)
+                                vote_scores.append(tracked["blur_score"])
 
                                 if len(vote_history) >= VOTING_FRAMES:
 
+                                    voted_sharpness = float(np.median(vote_scores))
+                                    vote_scores.clear()
+                                    saved_votes = None
                                     new_matrix = voted_matrix()
 
                                     if (
@@ -734,14 +768,12 @@ def run_t4(video, *, t3_resources, view, mirror, debug, recognize=None):
                             elif stable and not sharp:
                                 blur_rejected_frames += 1
 
-                        # TRACK
-                        elif state == "TRACK":
-                            pass
-
                         # --------------------------------
                         # Adaptive T2 correction
                         # --------------------------------
-                        quality_refresh_due = (
+                        # Recheck the corners on the clearer image before voting again.
+                        reread_due = state == "TRACK" and sharper_streak >= LOCK_STABLE_FRAMES
+                        quality_refresh_due = reread_due or (
                             tracker is not None and
                             tracker.get("bad_quality_streak", 0)
                             >= REFRESH_BAD_QUALITY_FRAMES
@@ -810,6 +842,13 @@ def run_t4(video, *, t3_resources, view, mirror, debug, recognize=None):
                                     0, REFRESH_MAX_FRAMES - REFRESH_RETRY_INTERVAL
                                 )
 
+                        if reread_due:
+                            # Keep the displayed solution until all new votes are ready.
+                            saved_votes = vote_history.copy()
+                            vote_history.clear()
+                            sharper_streak = 0
+                            state = "READ"
+
                 # --------------------------------
                 # LOST
                 # --------------------------------
@@ -842,6 +881,10 @@ def run_t4(video, *, t3_resources, view, mirror, debug, recognize=None):
                     if occ.signature is not None and signature != occ.signature:
                         occ.reset()
                         words = []
+                        # Votes from a different grid cannot be restored.
+                        if saved_votes is not None:
+                            saved_votes = None
+                            voted_sharpness = None
                     occ.signature = signature
                 else:
                     M_inv = None
