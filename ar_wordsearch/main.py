@@ -50,7 +50,7 @@ def resources_for(language, words_path=None):
     return {lang: load_resources(lang) for lang in ("en", "ar")}
 
 
-def read_grid(warp, grid, resources, language=None, angle=None):
+def read_grid(warp, grid, resources, language=None, angle=None, search_mode="straight"):
     results = []
     for lang, resource in resources.items():
         if language is not None and lang != language:
@@ -59,7 +59,7 @@ def read_grid(warp, grid, resources, language=None, angle=None):
             result = run_b1(warp, grid, resource, angle=angle)
         else:
             result = run_t3(warp, grid, resource["words"], resource["templates"],
-                            resource["template_holes"], bank=resource["bank"], angle=angle)
+                            resource["template_holes"], bank=resource["bank"], angle=angle, search_mode=search_mode)
         result["language"] = lang
         results.append(result)
     def rank(result):
@@ -70,7 +70,7 @@ def read_grid(warp, grid, resources, language=None, angle=None):
     return max(results, key=rank) if results else None
 
 
-def process_pipeline(frame, previous_motion_gray=None, *, t3_resources=None):
+def process_pipeline(frame, previous_motion_gray=None, *, t3_resources=None, search_mode="straight"):
     start = perf_counter()
     small = fit_preview(frame, 1280, 1280)
     motion_gray, motion, sharpness, motion_blur = motion_quality(small, previous_motion_gray)
@@ -85,7 +85,7 @@ def process_pipeline(frame, previous_motion_gray=None, *, t3_resources=None):
         # Also accept the original T3 resource dictionary used by notebooks.
         if "templates" in resources:
             resources = {"en": {**resources, "bank": prepare_template_bank(resources["templates"], resources["template_holes"])}}
-        recognition = read_grid(grid["dst"], grid, resources)
+        recognition = read_grid(grid["dst"], grid, resources, search_mode=search_mode)
     finished = perf_counter()
     return dict(t1=dict(image=frame, small=small, gray=gray, normalized=normalized,
                         binary=binary, motion_gray=motion_gray, motion=motion,
@@ -94,21 +94,45 @@ def process_pipeline(frame, previous_motion_gray=None, *, t3_resources=None):
                                 T3=(finished-detected)*1000, Total=(finished-start)*1000))
 
 
+def select_paths(entries, cycle=0, all_paths=False):
+    """Select one occurrence only for B2 words; preserve straight/B1 results."""
+    if all_paths:
+        return entries
+    grouped = {}
+    for entry in entries:
+        grouped.setdefault(entry["word"], []).append(entry)
+    selected = []
+    for items in grouped.values():
+        if any(item["found"] and item.get("direction") is None for item in items):
+            selected.append(items[cycle % len(items)])
+        else:
+            selected.extend(items)
+    return selected
+
+
 def run(source=0, *, language="auto", words_path=None, mirror=False, debug=False,
-        headless=False, output=None, metrics=None):
+        headless=False, output=None, metrics=None, search_mode="straight"):
     """Use the same detector, recognizers and renderer for every input type."""
     cv.setNumThreads(2)
     resources = resources_for(language, words_path)
+    if search_mode not in ("straight", "free_path"):
+        raise ValueError("Invalid search mode.")
+    if search_mode == "free_path" and "en" not in resources:
+        raise ValueError("B2 free-path search requires English resources.")
     font = ArabicWordFont() if "ar" in resources else None
     occlusion = LiveOcclusion()
     view = T5Renderer(mask_fn=occlusion, word_font=font)
-    tracker = GridTracker(lambda warp, grid, lang, angle: read_grid(warp, grid, resources, lang, angle),
-                          {lang: value["words"] for lang, value in resources.items()})
+    tracker = GridTracker(
+        lambda warp, grid, lang, angle: read_grid(warp, grid, resources, lang, angle, search_mode),
+        {lang: value["words"] for lang, value in resources.items()},
+        search_mode=search_mode
+    )
     media = VideoSource(source)
     window = "AR Word Search"
     if not headless:
         cv.namedWindow(window, cv.WINDOW_NORMAL | cv.WINDOW_KEEPRATIO)
-        print("N/P next/previous | B binary | D debug | M mirror | R reset | Space pause | S snapshot | Q/Esc quit")
+        print("F straight/free path | N next file (straight) / next path (B2) | A all/one path (B2)")
+        print("] next file | P previous file | B binary | D debug | M mirror | R reset | Space pause | S snapshot | Q/Esc quit")
     writer = None
     reports = []
     timings, state_counts, found_counts, language_counts = [], Counter(), Counter(), Counter()
@@ -116,12 +140,16 @@ def run(source=0, *, language="auto", words_path=None, mirror=False, debug=False
     recent = deque(maxlen=30)
     frame = rendered = binary = None
     paused = show_binary = False
+    at_end = False
+    path_cycle = 0
+    all_paths = False
     last_session = tracker.session
     last_reference = None
     image_result = None
     last_size = None
     def reset():
-        nonlocal last_reference, last_session
+        nonlocal last_reference, last_session, path_cycle
+        path_cycle = 0
         tracker.reset()
         view.reset()
         occlusion.reset()
@@ -163,11 +191,13 @@ def run(source=0, *, language="auto", words_path=None, mirror=False, debug=False
                             continue
                         break
                     paused = True
+                    at_end = True
                 else:
+                    at_end = False
                     start = perf_counter()
                     frame = cv.flip(next_frame, 1) if mirror else next_frame
                     if media.is_image:
-                        result = process_pipeline(frame, t3_resources=resources)
+                        result = process_pipeline(frame, t3_resources=resources, search_mode=search_mode)
                         grid, recognition = result["t2"], result["t3"]
                         binary = result["t1"]["binary"]
                         words = recognition["word_results"] if recognition else {}
@@ -186,10 +216,13 @@ def run(source=0, *, language="auto", words_path=None, mirror=False, debug=False
                         if tracker.session != last_session:
                             view.reset(); occlusion.reset()
                             last_session, last_reference = tracker.session, None
+                            path_cycle = 0
                         if tracker.reference_warp is not last_reference:
                             last_reference = tracker.reference_warp
                             occlusion.reference = last_reference
-                    entries = format_word_results(words)
+                    all_entries = format_word_results(words)
+                    entries = (select_paths(all_entries, path_cycle, all_paths)
+                               if search_mode == "free_path" else all_entries)
                     fps = 1000/float(np.median(recent)) if recent else None
                     detail = "  ".join(f"{name} {value:.0f}ms" for name, value in phase.items())
                     # Render at display resolution; the recognition warp came from the full frame.
@@ -197,7 +230,7 @@ def run(source=0, *, language="auto", words_path=None, mirror=False, debug=False
                     scale = np.diag([preview.shape[1]/frame.shape[1], preview.shape[0]/frame.shape[0], 1.])
                     pose = scale @ grid["M_inv"] if grid is not None else None
                     rendered = view.render(preview, grid, entries, M_inv=pose, state=state,
-                                           valid=grid is not None, fps=fps, debug=debug, timings=detail)
+                                           valid=grid is not None, fps=fps, debug=debug, timings=detail, search_mode=search_mode)
                     elapsed = (perf_counter()-start)*1000
                     recent.append(elapsed); timings.append(elapsed)
                     state_counts[state] += 1
@@ -247,13 +280,39 @@ def run(source=0, *, language="auto", words_path=None, mirror=False, debug=False
                 debug = not debug
                 if paused:
                     rendered = view.render(preview, grid, entries, M_inv=pose, state=state,
-                                           valid=grid is not None, fps=fps, debug=debug, timings=detail)
+                                           valid=grid is not None, fps=fps, debug=debug, timings=detail, search_mode=search_mode)
             if key in (ord('b'), ord('B')): show_binary = not show_binary
             if key in (ord('s'), ord('S')): save_snapshot(rendered)
             if key == ord(' ') and not media.is_image: paused = not paused
-            if key in (ord('n'), ord('N'), ord('p'), ord('P')) and len(media.files) > 1:
-                finish(); media.move(1 if chr(key).lower() == 'n' else -1); reset()
-                frame = rendered = None; paused = False
+            if key in (ord('f'), ord('F')):
+                if "en" not in resources:
+                    print("B2 is available for English puzzles only.")
+                    continue
+                search_mode = "free_path" if search_mode == "straight" else "straight"
+                tracker.search_mode = search_mode
+                all_paths = False
+                reset()
+                # Re-read an image, or restart an exhausted video; a running video continues.
+                if media.is_image or (not media.is_camera and at_end):
+                    media.open_file()
+                paused = at_end = False
+                print("Search mode:", search_mode)
+                continue
+            if search_mode == "free_path" and key in (ord('n'), ord('N'), ord('a'), ord('A')):
+                if chr(key).lower() == 'n':
+                    path_cycle += 1
+                    all_paths = False
+                else:
+                    all_paths = not all_paths
+                entries = select_paths(all_entries, path_cycle, all_paths)
+                rendered = view.render(preview, grid, entries, M_inv=pose, state=state,
+                                       valid=grid is not None, fps=fps, debug=debug, timings=detail,
+                                       search_mode=search_mode)
+                continue
+            next_keys = (ord(']'), ord('n'), ord('N')) if search_mode == "straight" else (ord(']'),)
+            if key in (*next_keys, ord('p'), ord('P')) and len(media.files) > 1:
+                finish(); media.move(1 if key in next_keys else -1); reset()
+                frame = rendered = None; paused = at_end = False
             if key in (ord('m'), ord('M'), ord('r'), ord('R')):
                 if chr(key).lower() == 'm': mirror = not mirror
                 reset(); paused = False

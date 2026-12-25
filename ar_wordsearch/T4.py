@@ -7,7 +7,8 @@ import numpy as np
 
 from .T1 import fit_preview, preprocess
 from .T2 import detect_grid
-from .T3 import search_words
+from .T3 import search_words, build_cell_map
+from .B2 import search_free_path
 
 
 CELL_SIZE = 40
@@ -69,7 +70,7 @@ def same_cells(reference, current):
     return best > .38
 
 
-def vote_recognition(readings, words):
+def vote_recognition(readings, words, grid=None, *, search_mode="straight"):
     """Vote per cell over the top-three candidates, in a single orientation."""
     language = readings[-1]["language"]
     angle = readings[-1]["rotation"]["correction_angle"]
@@ -95,7 +96,16 @@ def vote_recognition(readings, words):
         candidates[pos] = sorted(scores, key=lambda x: -x["score"])[:3]
     matrix = [[candidates.get((r, c), [{}])[0].get("letter", "?")
                if candidates.get((r, c)) else "?" for c in range(cols)] for r in range(rows)]
-    results = search_words(candidates, words, rows, cols, 2, .15 if language == "ar" else .07)
+    # B2 test: keep the original vote, but search the voted letters in all adjacent cells.
+    if language == "en" and search_mode == "free_path":
+        if grid is None:
+            raise ValueError("Free-path voting requires grid data.")
+        grid_rows, grid_cols, cell_map = build_cell_map(grid, grid["dst"].shape)
+        if (grid_rows, grid_cols) != (rows, cols):
+            raise ValueError("Voting grid dimensions do not match recognition.")
+        results = search_free_path(candidates, words, cell_map, 2, .07)
+    else:
+        results = search_words(candidates, words, rows, cols, 2, .15 if language == "ar" else .07)
     # A path observed repeatedly is useful when the voted cell alternatives narrowly disagree.
     for word, result in results.items():
         if result["matches"]:
@@ -104,7 +114,9 @@ def vote_recognition(readings, words):
         for reading in readings:
             for match in reading["word_results"][word]["matches"]:
                 path = tuple(map(tuple, match["path"]))
-                paths.setdefault(min(path, path[::-1]), []).append(match)
+                key = (path if language == "en" and search_mode == "free_path" and word != word[::-1]
+                       else min(path, path[::-1]))
+                paths.setdefault(key, []).append(match)
         confirmed = []
         for matches in paths.values():
             if len(matches) >= max(2, (len(readings)+1)//2):
@@ -117,7 +129,8 @@ def vote_recognition(readings, words):
 
 class GridTracker:
     """A fresh instance per source; no shared mutable recognition state."""
-    def __init__(self, reader, word_lists):
+    def __init__(self, reader, word_lists, *, search_mode="straight"):
+        self.search_mode = search_mode
         self.reader = reader
         self.word_lists = word_lists
         self.reset()
@@ -314,7 +327,8 @@ class GridTracker:
                 self.readings.append(result)
                 if len(self.readings) >= 3:
                     language = result["language"]
-                    matrix, results = vote_recognition(self.readings, self.word_lists[language])
+                    matrix, results = vote_recognition(self.readings, self.word_lists[language], self.grid,
+                                                       search_mode=self.search_mode)
                     previous_count = sum(bool(x["matches"]) for x in self.word_results.values())
                     count = sum(bool(x["matches"]) for x in results.values())
                     if self.state == "READ" or count >= previous_count:

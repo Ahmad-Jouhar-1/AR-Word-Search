@@ -3,5 +3,6 @@ Tests/Images
 Tests/Videos
 artifacts/t1/snapshots
 artifacts/t1/videos
+artifacts/b2
 __pycache__/
 .pytest_cache/

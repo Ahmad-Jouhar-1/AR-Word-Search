@@ -52,12 +52,20 @@ def create_overlay(grid, words):
         path = item["path"]
         if not len(path):
             continue
-        start, end = [
-            tuple(np.rint(grid["cells"][tuple(rc)]["center"]).astype(int))
-            for rc in (path[0], path[-1])
-        ]
+        points = np.rint([
+            grid["cells"][tuple(rc)]["center"] for rc in path
+        ]).astype(np.int32)
+        start, end = tuple(map(int, points[0])), tuple(map(int, points[-1]))
         color = (*WORD_COLORS[i % len(WORD_COLORS)], round(255 * LINE_OPACITY))
-        cv2.line(canvas, start, end, color, thickness, cv2.LINE_AA)
+        if len(points) > 1:
+            if item.get("direction") is None:
+                cv2.polylines(canvas, [points.reshape(-1, 1, 2)], False,
+                              color, thickness, cv2.LINE_AA)
+                # The arrow shows the word's last step, not a shortcut from start to end.
+                cv2.arrowedLine(canvas, tuple(map(int, points[-2])), end, color,
+                                max(2, thickness // 3), cv2.LINE_AA, tipLength=.40)
+            else:
+                cv2.line(canvas, start, end, color, thickness, cv2.LINE_AA)
         for point in (start, end):
             cv2.circle(canvas, point, thickness // 2, color, -1, cv2.LINE_AA)
     return canvas
@@ -74,7 +82,7 @@ class OverlayCache:
 
     def get_overlay(self, grid, words):
         paths = tuple(
-            (v["word"], v["found"], tuple(map(tuple, v["path"])) if v["found"] else ())
+            (v["word"], v["found"], v.get("direction") is None, tuple(map(tuple, v["path"])) if v["found"] else ())
             for v in words
         )
         geometry = (grid["dst"].shape[:2], grid["rows"], grid["cols"])
@@ -383,10 +391,13 @@ class T5Renderer:
         fps=None,
         debug=False,
         timings="",
+        search_mode=None,
     ):
         """Project the current solution onto the preview frame."""
         state = str(state).upper()
         label = state + " | " + self.mask_fn.status()
+        if search_mode is not None:
+            label += " | " + ("FREE PATH (B2)" if search_mode == "free_path" else "STRAIGHT")
         if not valid or grid is None or state in ("SEARCH", "LOST"):
             self.reset()
             return draw_status_bar(frame, [], label, fps, extra=timings if debug else "")
@@ -411,7 +422,7 @@ class T5Renderer:
             or not cv2.isContourConvex(ring)
             or cv2.contourArea(ring) < 1
         ):
-            return self.render(frame, None, [], state="LOST", fps=fps)
+            return self.render(frame, None, [], state="LOST", fps=fps, search_mode=search_mode)
         cell_size = min(
             np.linalg.norm(corners[1] - corners[0]) / grid["cols"],
             np.linalg.norm(corners[2] - corners[0]) / grid["rows"],
