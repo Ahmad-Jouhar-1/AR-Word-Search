@@ -1,26 +1,13 @@
-"""AR projection, occlusion and display"""
-from datetime import datetime
 from functools import lru_cache
-from pathlib import Path
-from time import perf_counter
-from uuid import uuid4
-
 import cv2
 import numpy as np
 
-
-LIVE_OCCLUSION = "C9_D95_wide"  # Or "Missing_print"
-MIRROR = False               # Use True only if input letters are mirrored
-DEBUG = True                # Press D in the live window
 BAR_HEIGHT = 96              # Pixels BELOW the frame, e.g. 80, 96 or 112
 
 # AR lines and occlusion
 LINE_OPACITY = 0.45          # 0 = invisible, 1 = opaque
 LINE_WIDTH = 0.35            # Fraction of a cell
 SMOOTH_ALPHA = 0.60          # Higher = follows motion faster
-# Legacy mask for static tests
-OCCLUSION_THRESHOLD = 12
-VIDEO_MASK_SIDE = 160        # Smaller working grid for live video
 
 WORD_COLORS = [
     (60, 76, 231),   # red
@@ -37,23 +24,6 @@ WORD_COLORS = [
 
 if not isinstance(BAR_HEIGHT, int) or BAR_HEIGHT < 60:
     raise ValueError("Use an integer BAR_HEIGHT of at least 60 pixels.")
-
-
-def png_bytes(frame: np.ndarray) -> bytes:
-    success, data = cv2.imencode(".png", frame)
-    if not success:
-        raise OSError("Could not encode the frame as PNG.")
-    return data.tobytes()
-
-
-def save_snapshot(frame: np.ndarray, directory: Path) -> Path:
-    data = png_bytes(frame)
-    directory.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    path = directory / f"snapshot_{stamp}_{uuid4().hex[:8]}.png"
-    with path.open("xb") as file:
-        file.write(data)
-    return path
 
 
 def fit_preview_size(frame, bounds=(960, 740)):
@@ -167,161 +137,7 @@ class PoseSmoother:
         return self.last.copy()
 
 
-# ==================================================
-# 09 | Occlusion Detection using YCrCb
-# ==================================================
-
-def video_mask(grid_bgr):
-
-    h, w = grid_bgr.shape[:2]
-
-    # 1. Reduce image size for faster processing
-    scale = min(1.0, VIDEO_MASK_SIDE / max(h, w))
-
-    small = cv2.resize(
-        grid_bgr,
-        None,
-        fx=scale,
-        fy=scale,
-        interpolation=cv2.INTER_AREA
-    )
-
-    # 2. Convert BGR to YCrCb
-    ycrcb = cv2.cvtColor(
-        small, cv2.COLOR_BGR2YCrCb
-    )
-
-    # Extract Cr and Cb channels
-    chroma = ycrcb[:, :, 1:].astype(np.float32)
-
-    # 3. Estimate the paper color
-    paper = np.median(chroma, axis=(0, 1))
-
-    # Calculate color difference
-    distance = np.linalg.norm(
-        chroma - paper,
-        axis=2
-    )
-
-    # 4. Create binary occlusion mask
-    raw = (
-        distance > OCCLUSION_THRESHOLD
-    ).astype(np.uint8) * 255
-
-    # 5. Remove noise
-    opening_kernel = cv2.getStructuringElement(
-        cv2.MORPH_ELLIPSE, (3, 3)
-    )
-
-    raw = cv2.morphologyEx(
-        raw,
-        cv2.MORPH_OPEN,
-        opening_kernel
-    )
-
-    # 6. Close small gaps
-    closing_kernel = cv2.getStructuringElement(
-        cv2.MORPH_ELLIPSE, (7, 7)
-    )
-
-    raw = cv2.morphologyEx(
-        raw,
-        cv2.MORPH_CLOSE,
-        closing_kernel
-    )
-
-    # 7. Find occluded regions
-    contours, _ = cv2.findContours(
-        raw,
-        cv2.RETR_EXTERNAL,
-        cv2.CHAIN_APPROX_SIMPLE
-    )
-
-    mask = np.zeros_like(raw)
-
-    min_area = 0.005 * raw.size
-
-    # Keep significant regions only
-    for contour in contours:
-
-        if cv2.contourArea(contour) > min_area:
-
-            cv2.drawContours(
-                mask,
-                [contour],
-                -1,
-                255,
-                cv2.FILLED
-            )
-
-    # 8. Restore original grid size
-    return cv2.resize(
-        mask,
-        (w, h),
-        interpolation=cv2.INTER_NEAREST
-    )
-
-
-# ==================================================
-# Apply Occlusion Mask
-# ==================================================
-
-def apply_occlusion_mask(overlay, mask):
-
-    visible = overlay.copy()
-
-    # Remove drawing over occluded regions
-    visible[mask > 0] = 0
-
-    return visible
-
-# Standalone factory. Supply a clean, rectified 256 x 256 BGR reference.
-def make_t5_occlusion(reference):
-    import numpy as np
-    import cv2 as cv
-    def split(img):
-        return cv.split(cv.cvtColor(img,cv.COLOR_BGR2YCrCb))
-    small=cv.getStructuringElement(cv.MORPH_ELLIPSE,(3,3))
-    wide=cv.getStructuringElement(cv.MORPH_ELLIPSE,(9,9))
-    y0,r0,b0=split(reference)
-    low,high=cv.erode(y0,small),cv.dilate(y0,small)
-    def mask(aligned):
-        y,r,b=split(aligned)
-        chroma=cv.max(cv.absdiff(r,r0),cv.absdiff(b,b0))
-        light=cv.max(cv.subtract(low,y),cv.subtract(y,high))
-        m=cv.inRange(chroma,9,255)|cv.inRange(light,95,255)
-        m=cv.morphologyEx(m,cv.MORPH_CLOSE,wide)
-        m=cv.morphologyEx(m,cv.MORPH_OPEN,small)
-        _,labels,stats,_=cv.connectedComponentsWithStats(m)
-        keep=np.uint8(stats[:,cv.CC_STAT_AREA]>=25)*255
-        keep[0]=0
-        return cv.dilate(keep[labels],small)
-    return mask
-
-# Exploratory extension for large light objects. Not part of model selection.
-def missing_print(base, ref):
-    import cv2 as cv
-    def gray(x): return cv.cvtColor(x, cv.COLOR_BGR2GRAY)
-    def ellipse(k): return cv.getStructuringElement(cv.MORPH_ELLIPSE, (k, k))
-    dark=cv.inRange(gray(ref),0,130)
-    def step(x):
-        m=base(x)
-        lost=dark & cv.inRange(cv.erode(gray(x),ellipse(7)),145,255)
-        _,l,stats,_=cv.connectedComponentsWithStats(lost)
-        keep=np.uint8(stats[:,4]>=15)*255
-        keep[0]=0
-        region=cv.morphologyEx(keep[l],cv.MORPH_CLOSE,np.ones((31,31),np.uint8))
-        _,l,stats,_=cv.connectedComponentsWithStats(region)
-        keep=np.uint8(stats[:,4]>=3000)*255
-        keep[0]=0
-        blob=keep[l]
-        if cv.countNonZero(blob):
-            near=cv.dilate(blob,np.ones((61,61),np.uint8))
-            hull=cv.convexHull(cv.findNonZero(blob|(near&m)))
-            cv.fillConvexPoly(m,hull,255)
-        return m
-    return step
-
+# 09 | Live occlusion detection and masking
 class LiveOcclusion:
     """Mask colored objects, thick dark objects and cells with missing print."""
 
@@ -350,6 +166,14 @@ class LiveOcclusion:
         mask = np.uint8(distance > 17)*255
         thick = cv2.morphologyEx(np.uint8(ink > 80)*255, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
         mask |= thick
+        # Inside a large black object the local background is also black.
+        # Compare with paper brightness and discard thin strokes and isolated letters.
+        dark = np.uint8(y < .63 * np.percentile(y, 75))*255
+        dark = cv2.morphologyEx(dark, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        _, labels, stats, _ = cv2.connectedComponentsWithStats(dark)
+        keep = np.uint8(stats[:, cv2.CC_STAT_AREA] >= 100)*255
+        keep[0] = 0
+        mask |= keep[labels]
         mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
         mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
         if self.reference is not None and self.reference.shape == grid.shape:
@@ -365,6 +189,15 @@ class LiveOcclusion:
             missing &= neighbors >= 2
             mask |= np.repeat(np.repeat(missing.astype(np.uint8)*255, 20, axis=0), 20, axis=1)
         return cv2.resize(cv2.dilate(mask, np.ones((3, 3), np.uint8)), (w, h), interpolation=cv2.INTER_NEAREST)
+
+
+def apply_occlusion_mask(overlay, mask):
+
+    visible = overlay.copy()
+    # Remove drawing over occluded regions
+    visible[mask > 0] = 0
+
+    return visible
 
 
 def align_to_print(overlay, current, mask, rows, cols):
@@ -526,10 +359,10 @@ def draw_status_bar(frame, word_results, state, fps=None, *, extra="", word_font
 class T5Renderer:
     """Create one renderer per stream. Call reset() when the paper changes."""
 
-    def __init__(self, mask_fn=video_mask, *, word_font=None):
+    def __init__(self, mask_fn=None, *, word_font=None):
         self.cache = OverlayCache()
         self.smoother = PoseSmoother()
-        self.mask_fn = mask_fn
+        self.mask_fn = LiveOcclusion() if mask_fn is None else mask_fn
         self.word_font = word_font
         self.reset()
 
@@ -548,26 +381,15 @@ class T5Renderer:
         state="DETECTED",
         valid=True,
         fps=None,
-        mask=None,
         debug=False,
-        demo=False,
-        show_bar=True,
         timings="",
     ):
-        """Use a fresh T4 grid-to-frame M_inv when available.
-
-        mask is optional and must match grid['dst']. On a tracked frame, the
-        original T2 image may be stale, so sample the current camera frame.
-        """
+        """Project the current solution onto the preview frame."""
         state = str(state).upper()
-        label = f"DEMO / {state}" if demo else state
-        if isinstance(self.mask_fn, LiveOcclusion):
-            label += " | " + self.mask_fn.status()
+        label = state + " | " + self.mask_fn.status()
         if not valid or grid is None or state in ("SEARCH", "LOST"):
             self.reset()
-            if show_bar:
-                return draw_status_bar(frame, [], label, fps, extra=timings if debug else "")
-            return frame.copy()
+            return draw_status_bar(frame, [], label, fps, extra=timings if debug else "")
 
         # Reset when the image or grid dimensions change.
         h, w = grid["dst"].shape[:2]
@@ -589,7 +411,7 @@ class T5Renderer:
             or not cv2.isContourConvex(ring)
             or cv2.contourArea(ring) < 1
         ):
-            return self.render(frame, None, [], state="LOST", fps=fps, demo=demo, show_bar=show_bar)
+            return self.render(frame, None, [], state="LOST", fps=fps)
         cell_size = min(
             np.linalg.norm(corners[1] - corners[0]) / grid["cols"],
             np.linalg.norm(corners[2] - corners[0]) / grid["rows"],
@@ -597,22 +419,18 @@ class T5Renderer:
         smooth = self.smoother.update(corners, cell_size)
         self.M_inv = cv2.getPerspectiveTransform(src, smooth)
 
-        # Re-sample the live frame if the tracker or smoothing changed the pose.
-        current = grid["dst"]
-        if mask is None and not any(word["found"] for word in words):
-            mask = np.zeros((h, w), np.uint8)
-        if mask is None:
-            if M_inv is not None or not np.array_equal(corners, smooth):
-                current = cv2.warpPerspective(
-                    frame, self.M_inv, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP
-                )
-            mask = self.mask_fn(current)
-        self.mask = np.asarray(mask)
-
-        # Hide only the covered pixels, leaving the cached layer intact.
         base = self.cache.get_overlay(grid, words)
         if any(word["found"] for word in words):
+            # Sample this frame because the original T2 image may be stale.
+            current = cv2.warpPerspective(
+                frame, self.M_inv, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP
+            )
+            self.mask = self.mask_fn(current)
             base = align_to_print(base, current, self.mask, grid["rows"], grid["cols"])
+        else:
+            self.mask = np.zeros((h, w), np.uint8)
+
+        # Hide only the covered pixels, leaving the cached layer intact.
         visible = apply_occlusion_mask(base, self.mask)
         output = project_overlay(frame, visible, self.M_inv)
 
@@ -633,8 +451,7 @@ class T5Renderer:
             )
         return draw_status_bar(
             output, words, label, fps, extra=extra, word_font=self.word_font
-        ) if show_bar else output
-
+        )
 
 def reprojection_error(grid_shape, M_inv, reference):
     """Corner order: TL, TR, BL, BR. Do not pass T2's own detected corners."""
