@@ -8,8 +8,7 @@ from uuid import uuid4
 import cv2
 import numpy as np
 
-
-LIVE_OCCLUSION = "C9_D95_wide"  # Or "Missing_print"
+LIVE_OCCLUSION = "YCrCb_Occlusion_Detection"  # Or "Missing_print"
 MIRROR = False               # Use True only if input letters are mirrored
 DEBUG = True                # Press D in the live window
 BAR_HEIGHT = 96              # Pixels BELOW the frame, e.g. 80, 96 or 112
@@ -350,6 +349,14 @@ class LiveOcclusion:
         mask = np.uint8(distance > 17)*255
         thick = cv2.morphologyEx(np.uint8(ink > 80)*255, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
         mask |= thick
+        # Inside a large black object the local background is also black.
+        # Compare with paper brightness and discard thin strokes and isolated letters.
+        dark = np.uint8(y < .63 * np.percentile(y, 75))*255
+        dark = cv2.morphologyEx(dark, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        _, labels, stats, _ = cv2.connectedComponentsWithStats(dark)
+        keep = np.uint8(stats[:, cv2.CC_STAT_AREA] >= 100)*255
+        keep[0] = 0
+        mask |= keep[labels]
         mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
         mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
         if self.reference is not None and self.reference.shape == grid.shape:
