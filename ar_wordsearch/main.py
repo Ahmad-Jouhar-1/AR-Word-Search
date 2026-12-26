@@ -56,7 +56,7 @@ def read_grid(warp, grid, resources, language=None, angle=None, search_mode="str
         if language is not None and lang != language:
             continue
         if lang == "ar":
-            result = run_b1(warp, grid, resource, angle=angle)
+            result = run_b1(warp, grid, resource, angle=angle, search_mode=search_mode)
         else:
             result = run_t3(warp, grid, resource["words"], resource["templates"],
                             resource["template_holes"], bank=resource["bank"], angle=angle, search_mode=search_mode)
@@ -95,7 +95,7 @@ def process_pipeline(frame, previous_motion_gray=None, *, t3_resources=None, sea
 
 
 def select_paths(entries, cycle=0, all_paths=False):
-    """Select one occurrence only for B2 words; preserve straight/B1 results."""
+    """Select one occurrence per free-path word unless all paths are requested."""
     if all_paths:
         return entries
     grouped = {}
@@ -117,8 +117,6 @@ def run(source=0, *, language="auto", words_path=None, mirror=False, debug=False
     resources = resources_for(language, words_path)
     if search_mode not in ("straight", "free_path"):
         raise ValueError("Invalid search mode.")
-    if search_mode == "free_path" and "en" not in resources:
-        raise ValueError("B2 free-path search requires English resources.")
     font = ArabicWordFont() if "ar" in resources else None
     occlusion = LiveOcclusion()
     view = T5Renderer(mask_fn=occlusion, word_font=font)
@@ -285,9 +283,6 @@ def run(source=0, *, language="auto", words_path=None, mirror=False, debug=False
             if key in (ord('s'), ord('S')): save_snapshot(rendered)
             if key == ord(' ') and not media.is_image: paused = not paused
             if key in (ord('f'), ord('F')):
-                if "en" not in resources:
-                    print("B2 is available for English puzzles only.")
-                    continue
                 search_mode = "free_path" if search_mode == "straight" else "straight"
                 tracker.search_mode = search_mode
                 all_paths = False

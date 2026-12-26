@@ -10,7 +10,7 @@ from ar_wordsearch.main import load_resources, process_pipeline, read_grid
 from ar_wordsearch.T1 import VideoSource
 from ar_wordsearch.T2 import make_cell_map
 from ar_wordsearch.T3 import search_words
-from ar_wordsearch.T4 import GridTracker
+from ar_wordsearch.T4 import GridTracker, vote_recognition
 from ar_wordsearch.T5 import LiveOcclusion, create_overlay, project_overlay
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,6 +107,18 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(sum(bool(x["matches"]) for x in result["t3"]["word_results"].values()), expected)
                 if resources is self.en:
                     self.assertFalse(result["t3"]["word_results"]["ROBOT"]["matches"])
+
+    def test_arabic_free_path_recognition_and_voting(self):
+        frame = cv.imread(str(ROOT / "Examples/Arabic/example.png"))
+        word = "ملف"
+        path = [(0, 3), (0, 2), (1, 2)]
+        result = process_pipeline(frame, t3_resources={**self.ar, "words": [word]},
+                                  search_mode="free_path")
+        reading = result["t3"]
+        # A single reading prevents the repeated-path fallback from masking a voting bug.
+        _, voted = vote_recognition([reading], [word], result["t2"], search_mode="free_path")
+        for results in (reading["word_results"], voted):
+            self.assertIn(path, [m["path"] for m in results[word]["matches"]])
 
     def test_unknown_rectangular_grid(self):
         for rows, cols in [(8, 8), (12, 8), (8, 16), (16, 16)]:

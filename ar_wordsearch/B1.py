@@ -6,6 +6,7 @@ from time import perf_counter
 import cv2 as cv
 import numpy as np
 
+from .B2 import search_free_path
 from .T3 import build_cell_map, count_holes, load_words, search_words, unit_vectors
 
 
@@ -287,12 +288,12 @@ def recognize_b1(letters, resources, angle, *, both=False):
     return (ranked(scores), ranked(family_scores - .14*dot_errors)) if both else ranked(scores)
 
 
-def run_b1(image, grid_data, resources, *, angle=None, max_score_gap=0.15):
+def run_b1(image, grid_data, resources, *, angle=None, max_score_gap=0.15, search_mode="straight"):
     """Recognize Arabic in T2 coordinates with the same result format as T3."""
     if (not isinstance(image, np.ndarray) or image.dtype != np.uint8
             or image.ndim != 3 or image.shape[2] != 3 or not image.size):
         raise ValueError("Expected a nonempty uint8 BGR grid image.")
-    if angle not in (None, *ANGLES) or max_score_gap < 0:
+    if angle not in (None, *ANGLES) or max_score_gap < 0 or search_mode not in ("straight", "free_path"):
         raise ValueError("Invalid B1 options.")
     start = perf_counter()
     rows, cols, cell_map = build_cell_map(grid_data, image.shape)
@@ -308,7 +309,10 @@ def run_b1(image, grid_data, resources, *, angle=None, max_score_gap=0.15):
             letters = b1_prepare_letters(image, cell_map, margin=0)
         for a in ANGLES if angle is None else (angle,):
             for candidates in recognize_b1(letters, resources, a, both=True):
-                results = search_words(candidates, resources["words"], rows, cols, 2, max_score_gap)
+                if search_mode == "free_path":
+                    results = search_free_path(candidates, resources["words"], cell_map, 2, max_score_gap)
+                else:
+                    results = search_words(candidates, resources["words"], rows, cols, 2, max_score_gap)
                 exact = sum(any(m["mismatches"] == 0 for m in r["matches"]) for r in results.values())
                 found = sum(bool(r["matches"]) for r in results.values())
                 scores = [entries[0]["score"] for entries in candidates.values() if entries]
@@ -347,6 +351,7 @@ def run_b1(image, grid_data, resources, *, angle=None, max_score_gap=0.15):
             "top_k": 3,
             "max_mismatches": 2,
             "max_score_gap": max_score_gap,
+            "search_mode": search_mode,
             "input_mode": "bgr",
         },
         "character_grid": grid,

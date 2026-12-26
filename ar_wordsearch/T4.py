@@ -96,16 +96,16 @@ def vote_recognition(readings, words, grid=None, *, search_mode="straight"):
         candidates[pos] = sorted(scores, key=lambda x: -x["score"])[:3]
     matrix = [[candidates.get((r, c), [{}])[0].get("letter", "?")
                if candidates.get((r, c)) else "?" for c in range(cols)] for r in range(rows)]
-    # B2 test: keep the original vote, but search the voted letters in all adjacent cells.
-    if language == "en" and search_mode == "free_path":
+    gap = .15 if language == "ar" else .07
+    if search_mode == "free_path":
         if grid is None:
             raise ValueError("Free-path voting requires grid data.")
         grid_rows, grid_cols, cell_map = build_cell_map(grid, grid["dst"].shape)
         if (grid_rows, grid_cols) != (rows, cols):
             raise ValueError("Voting grid dimensions do not match recognition.")
-        results = search_free_path(candidates, words, cell_map, 2, .07)
+        results = search_free_path(candidates, words, cell_map, 2, gap)
     else:
-        results = search_words(candidates, words, rows, cols, 2, .15 if language == "ar" else .07)
+        results = search_words(candidates, words, rows, cols, 2, gap)
     # A path observed repeatedly is useful when the voted cell alternatives narrowly disagree.
     for word, result in results.items():
         if result["matches"]:
@@ -114,7 +114,7 @@ def vote_recognition(readings, words, grid=None, *, search_mode="straight"):
         for reading in readings:
             for match in reading["word_results"][word]["matches"]:
                 path = tuple(map(tuple, match["path"]))
-                key = (path if language == "en" and search_mode == "free_path" and word != word[::-1]
+                key = (path if search_mode == "free_path" and word != word[::-1]
                        else min(path, path[::-1]))
                 paths.setdefault(key, []).append(match)
         confirmed = []
