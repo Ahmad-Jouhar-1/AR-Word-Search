@@ -3,8 +3,6 @@ from itertools import combinations
 import cv2 as cv
 import numpy as np
 
-
-# 1. Contour candidates
 def find_candidates(binary):
     contours, _ = cv.findContours(binary, cv.RETR_TREE, cv.CHAIN_APPROX_SIMPLE)
     candidates = []
@@ -17,17 +15,13 @@ def find_candidates(binary):
             candidates.append(approx)
     return contours, candidates
 
-
-# 2. Hough line filtering and pairing
 def line_angle(line):
     x1, y1, x2, y2 = line.ravel()
     return np.arctan2(y2 - y1, x2 - x1) % np.pi
 
-
 def angle_difference(a, b):
     diff = abs(a - b)
     return min(diff, np.pi - diff)
-
 
 def line_pairs(lines, binary):
     pairs = []
@@ -59,7 +53,6 @@ def remove_duplicate_lines(lines, angle_threshold=3,
         lines[:, 2:4] - lines[:, 0:2],
         axis=1
     )
-    # Longest lines first
     indices = np.argsort(lengths)[::-1]
     unique_lines = []
     for i in indices[:80]:
@@ -78,20 +71,17 @@ def remove_duplicate_lines(lines, angle_threshold=3,
                 -np.sin(other_angle),
                 np.cos(other_angle)
             ])
-            # Check perpendicular distance
             distance = abs(
                 np.dot(midpoint - other_midpoint, normal)
             )
             if distance >= distance_threshold:
                 continue
-            # Project both lines onto the same direction
             direction = np.array([
                 np.cos(other_angle),
                 np.sin(other_angle)
             ])
             a = line.reshape(2, 2) @ direction
             b = other.reshape(2, 2) @ direction
-            # Calculate overlap
             overlap = max(
                 0,
                 min(a.max(), b.max()) -
@@ -107,8 +97,6 @@ def remove_duplicate_lines(lines, angle_threshold=3,
                 break
     return np.asarray(unique_lines, dtype=np.int32)
 
-
-# 3. Hough quadrilateral candidates
 def side_support(line, p1, p2):
     edge = p2 - p1
     length = np.linalg.norm(edge)
@@ -128,14 +116,12 @@ def side_support_group(lines, p1, p2, distance_threshold=3):
         return 0.0
     direction = edge / length
     normal = np.array([-direction[1], direction[0]])
-    # Select aligned segments
     endpoints = np.asarray(lines).reshape(-1, 2, 2) - p1
     aligned = (
         np.abs(endpoints @ normal).max(axis=1)
         <= distance_threshold
     )
     positions = endpoints[aligned] @ direction
-    # Calculate covered intervals
     intervals = []
     for pos in positions:
         start = max(0, pos.min())
@@ -143,7 +129,6 @@ def side_support_group(lines, p1, p2, distance_threshold=3):
         if end > start:
             intervals.append((start, end))
     intervals.sort()
-    # Combine intervals without counting overlap twice
     covered = 0.0
     last_end = 0.0
     for start, end in intervals:
@@ -161,7 +146,6 @@ def find_hough_candidates(binary, lines, max_candidates=40, outside_ratio=0.0, m
         return []
     h, w = binary.shape
     margin = outside_ratio * min(h, w)
-    # Index of every line
     line_indices = {
         tuple(line.ravel()): i
         for i, line in enumerate(lines)
@@ -173,11 +157,9 @@ def find_hough_candidates(binary, lines, max_candidates=40, outside_ratio=0.0, m
         ]
         for l1, l2 in pairs
     ])
-    # 1. Calculate line angles once
     angles = np.array([
         line_angle(line) for line in lines
     ])
-    # 2. Convert line endpoints to homogeneous coordinates
     endpoints = lines.reshape(-1, 2, 2)
     homogeneous = np.concatenate(
         [
@@ -190,7 +172,6 @@ def find_hough_candidates(binary, lines, max_candidates=40, outside_ratio=0.0, m
         homogeneous[:, 0],
         homogeneous[:, 1]
     )
-    # 3. Calculate all intersections using NumPy
     cross_points = np.cross(
         equations[:, None, :],
         equations[None, :, :]
@@ -206,13 +187,11 @@ def find_hough_candidates(binary, lines, max_candidates=40, outside_ratio=0.0, m
         out=intersections,
         where=np.abs(denominator[:, :, None]) >= 1e-6
     )
-    # 4. Generate pair combinations
     i, j = np.triu_indices(len(pairs), k=1)
     a = pair_indices[i, 0]
     b = pair_indices[i, 1]
     c = pair_indices[j, 0]
     d = pair_indices[j, 1]
-    # Different side directions
     diff = np.abs(angles[a] - angles[c])
     diff = np.minimum(diff, np.pi - diff)
     valid = diff >= np.deg2rad(40)
@@ -220,14 +199,12 @@ def find_hough_candidates(binary, lines, max_candidates=40, outside_ratio=0.0, m
         a[valid], b[valid],
         c[valid], d[valid]
     )
-    # 5. Calculate four corners for each candidate
     points = np.stack([
         intersections[a, c],
         intersections[a, d],
         intersections[b, d],
         intersections[b, c]
     ], axis=1)
-    # 6. Filter invalid and out-of-image corners
     valid = (
         np.isfinite(points).all(axis=(1, 2)) &
         (points[:, :, 0] >= -margin).all(axis=1) &
@@ -236,7 +213,6 @@ def find_hough_candidates(binary, lines, max_candidates=40, outside_ratio=0.0, m
         (points[:, :, 1] < h + margin).all(axis=1)
     )
     points = points[valid]
-    # 7. Evaluate remaining quadrilaterals
     candidates = []
     for pts in points:
         pts = np.float32(pts)
@@ -264,8 +240,6 @@ def find_hough_candidates(binary, lines, max_candidates=40, outside_ratio=0.0, m
         for score, approx in candidates[:max_candidates]
     ]
 
-
-# 4. Missing side recovery
 def line_intersection(l1, l2):
     p = np.column_stack((l1.reshape(2, 2), np.ones(2)))
     q = np.column_stack((l2.reshape(2, 2), np.ones(2)))
@@ -286,18 +260,15 @@ def find_three_side_candidates(binary, lines, max_candidates=40, max_lines=28):
     h, w = binary.shape
     for l1, l2 in line_pairs(lines, binary):
         for base in lines:
-            # Find a third side with a different direction
             if min(
                 angle_difference(line_angle(base), line_angle(l1)),
                 angle_difference(line_angle(base), line_angle(l2))
             ) < np.deg2rad(40):
                 continue
-            # Calculate the two existing corners
             p1 = line_intersection(l1, base)
             p2 = line_intersection(l2, base)
             if p1 is None or p2 is None:
                 continue
-            # Estimate the two missing corners
             ends1 = l1.reshape(2, 2)
             ends2 = l2.reshape(2, 2)
             q1 = ends1[np.argmax(np.linalg.norm(ends1 - p1, axis=1))]
@@ -306,7 +277,6 @@ def find_three_side_candidates(binary, lines, max_candidates=40, max_lines=28):
                 continue
             pts = np.float32([p1, p2, q2, q1])
             approx = pts.reshape(4, 1, 2)
-            # Reject candidates touching image boundaries
             if (
                 not np.isfinite(pts).all() or
                 (pts < 3).any() or
@@ -318,7 +288,6 @@ def find_three_side_candidates(binary, lines, max_candidates=40, max_lines=28):
                 continue
             if not cv.isContourConvex(approx):
                 continue
-            # Validate the three existing sides
             supports = [
                 side_support(base, p1, p2),
                 side_support(l1, p1, q1),
@@ -332,8 +301,6 @@ def find_three_side_candidates(binary, lines, max_candidates=40, max_lines=28):
         approx for score, approx in candidates[:max_candidates]
     ]
 
-
-# 5. Corner ordering and perspective transform
 def order_corners(approx):
     points = np.float32(approx).reshape(4, 2)
     center = points.mean(axis=0)
@@ -350,8 +317,6 @@ def rectify(img, pts1, width, height, interpolation=cv.INTER_LINEAR, border_valu
     dst = cv.warpPerspective(img, M, (width, height), flags=interpolation, borderValue=border_value)
     return dst, M
 
-
-# 6. Grid validation
 def letter_ink(binary):
     ink = binary > 0
     margin = max(1, round(0.018 * min(ink.shape)))
@@ -363,7 +328,6 @@ def letter_ink(binary):
     ink[:, long_cols] = False
     return ink
 
-
 def count_periods(profile, minimum=8):
     position = (np.arange(profile.size) + 0.5) / profile.size
     counts = np.arange(minimum, 17)
@@ -374,18 +338,7 @@ def count_periods(profile, minimum=8):
     best = int(np.argmax(scores))
     return int(counts[best]), float(scores[best])
 
-
-def grid_core_visible(binary, corners, rows, cols):
-    mask = np.full(binary.shape, 255, dtype=np.uint8)
-    visible, _ = rectify(mask, corners, 320, 320, cv.INTER_NEAREST)
-    mx = max(1, round(0.20 * 320 / cols))
-    my = max(1, round(0.20 * 320 / rows))
-    return bool(np.all(visible[my:-my, mx:-mx] == 255))
-
-
 def _has_inner_border(preview, rows, cols):
-    # A single long line well inside the crop can separate a title or a
-    # word list from the grid. Repeated rulings can be ordinary cell lines.
     for axis, count in ((1, rows), (0, cols)):
         profile = cv.reduce(preview, axis, cv.REDUCE_AVG).ravel()
         margin = round(0.6 * profile.size / count)
@@ -395,10 +348,7 @@ def _has_inner_border(preview, rows, cols):
             return True
     return False
 
-
 def _checked_dimensions(preview, rows, cols):
-    # A title or a bent sheet can give a strong but misleading projection peak.
-    # Check letter bodies in the original preview, before clipping the margins.
     h, w = preview.shape
     _, _, stats, centers = cv.connectedComponentsWithStats(preview)
     widths, heights, areas = stats[1:, 2:].T
@@ -409,13 +359,10 @@ def _checked_dimensions(preview, rows, cols):
     x, y = ((centers[1:][bodies] + 0.5) / [cw, ch]).T
 
     def check_axis(positions, bands, count, n_bands):
-        # A nearly empty band often lies between a heading and the actual grid.
         bands = bands.astype(int)
         sizes = np.bincount(bands, minlength=n_bands)
         if sizes.min() < 0.5 * count:
             return None
-        # Correct a shifted peak only if most perpendicular bands agree and
-        # their letters span the candidate at roughly one cell per step.
         n = int(np.bincount(sizes).argmax())
         if n == count or np.count_nonzero(sizes == n) < 0.6 * n_bands:
             return count
@@ -447,14 +394,10 @@ def choose_grid(binary, candidates, *, partial=False):
 
         if _has_inner_border(preview, rows, cols):
             continue
-        # Strong projections tolerate localized occlusion. Cross-check weaker
-        # peaks and partial crops before constructing the cell map.
         if partial or min(row_score, col_score) < 0.5:
             rows, cols = _checked_dimensions(preview, rows, cols)
             if rows is None or cols is None:
                 continue
-
-        # Sum the same central rectangles for all cells in one pass.
         offsets = np.array([[0.18], [0.82]])
         y1, y2 = np.rint((np.arange(rows) + offsets) * 320 / rows).astype(int)
         x1, x2 = np.rint((np.arange(cols) + offsets) * 320 / cols).astype(int)
@@ -473,8 +416,6 @@ def choose_grid(binary, candidates, *, partial=False):
                         cols=cols, score=score, ink=ink)
     return best
 
-
-# 7. Full-resolution rectification and cell map
 def rectify_full_image(image, small, best, binary, cell_size=40):
     gray = cv.cvtColor(image, cv.COLOR_BGR2GRAY)
     ratio = np.float32([
@@ -488,7 +429,6 @@ def rectify_full_image(image, small, best, binary, cell_size=40):
         cv.TERM_CRITERIA_EPS | cv.TERM_CRITERIA_MAX_ITER,
         30, 0.01
     )
-    # Refine only corners safely inside the image
     h, w = gray.shape
     valid = (
         (pts1[:, 0] >= 4) &
@@ -542,8 +482,6 @@ def finish_grid(image, small, best, binary, cell_size=40):
                 rows=rows, cols=cols, cell_size=cell_size, cells=cells,
                 coverage=best["coverage"], score=best["score"])
 
-
-# 8. T2 entry point
 def detect_grid(image, small, binary, *, thorough=True, allow_partial=True):
     _, candidates = find_candidates(binary)
     best = choose_grid(binary, candidates)

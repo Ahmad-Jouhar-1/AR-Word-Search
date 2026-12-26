@@ -229,6 +229,29 @@ def run(source=0, *, language="auto", words_path=None, mirror=False, debug=False
                     pose = scale @ grid["M_inv"] if grid is not None else None
                     rendered = view.render(preview, grid, entries, M_inv=pose, state=state,
                                            valid=grid is not None, fps=fps, debug=debug, timings=detail, search_mode=search_mode)
+                    if grid is None:
+                        message = "No grid detected"
+                        h, w = rendered.shape[:2]
+                        font = cv.FONT_HERSHEY_SIMPLEX
+                        scale = min(1.4, w / 350)
+                        thickness = 2
+
+                        (text_w, text_h), baseline = cv.getTextSize(
+                            message, font, scale, thickness
+                        )
+                        x = (w - text_w) // 2
+                        y = max(text_h + 16, round(0.13 * h))
+
+                        cv.rectangle(
+                            rendered,
+                            (x - 12, y - text_h - 8),
+                            (x + text_w + 12, y + baseline + 8),
+                            (25, 25, 25), -1
+                        )
+                        cv.putText(
+                            rendered, message, (x, y), font, scale,
+                            (255, 255, 255), thickness, cv.LINE_AA
+                        )
                     elapsed = (perf_counter()-start)*1000
                     recent.append(elapsed); timings.append(elapsed)
                     state_counts[state] += 1
